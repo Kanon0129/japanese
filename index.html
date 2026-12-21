@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japanese practice</title>
+<meta name="claude:search" content="A Japanese grammar course site for one student and their teacher, mostly in Japanese with small English hints. Fifteen grammar units in order (です, は/が, questions, adjectives, comparisons, verbs, negatives, past, particles, て-form and more), each taught step by step with tables, examples and quick checks before a quiz and a translation drill. Includes a placement test and a teacher view of scores. Red hanko-stamp path on a white page, like a workbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#1b1a19,#f1ece6);--mute:light-dark(#5f5a55,#b3aca4);--soft:light-dark(#f2f0ee,#211e1b);--line:light-dark(#dedad5,#38332e);--red:light-dark(#c8361f,#e4573f);--band:light-dark(#c8361f,#6e1f12);--onband:#fff;--ok:light-dark(#1d5fd6,#7aa7ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.jp-big{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,52px);font-weight:900}
+h2{font-size:clamp(26px,4vw,36px);font-weight:900;margin-bottom:12px}
+h3{font-size:20px;font-weight:700}
+a{color:var(--ok)}
+button,input,textarea,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+input,textarea{min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:var(--onband);padding:22px 0 30px}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand small{opacity:.85;font-size:15px}
+nav{display:flex;gap:8px}
+nav a{color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;border:2px solid transparent}
+nav a.on{border-color:#fff}
+.who{display:flex;gap:8px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.who label{font-weight:700}
+.who input{max-width:240px;border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff}
+.who input::placeholder{color:rgba(255,255,255,.75)}
+.path{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:14px 10px;margin-top:26px}
+.stamp{display:grid;justify-items:center;gap:6px;text-decoration:none;color:#fff;text-align:center;font-size:13px;line-height:1.25}
+.stamp b{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;border:3px solid #fff;font:900 26px "Zen Maru Gothic",sans-serif;transform:rotate(-6deg)}
+.stamp.done b{background:#fff;color:var(--red)}
+.stamp.part b{border-style:dashed}
+.legend{margin-top:16px;font-size:14px;opacity:.9}
+main{padding:34px 0 60px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:8px;align-content:start}
+.g{font:700 18px "Zen Maru Gothic",sans-serif;color:var(--red)}
+.card p{margin:0;color:var(--mute)}
+.card .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:6px}
+.score{font-weight:700}
+.back{margin-bottom:18px}
+.lesson{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.ex{display:grid;gap:10px;margin:14px 0}
+.ex div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.ex .jp{font:700 20px "Zen Maru Gothic","Noto Sans JP",sans-serif;display:block}
+.ex .en{color:var(--mute);font-size:15px}
+.en-h{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin-top:2px}
+.q2{font:500 20px/1.4 "Noto Sans JP",sans-serif;margin:-8px 0 20px;color:var(--mute)}
+details{margin:8px 0}
+.side{display:grid;gap:18px;align-content:start}
+.box{border:2px solid var(--line);border-radius:16px;padding:18px}
+.box ul{margin:8px 0 0;padding-left:20px}
+.quiz{max-width:760px;margin:0 auto}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:10px 0 24px}
+.bar i{display:block;height:100%;background:var(--red)}
+.q{font:700 clamp(22px,3.4vw,30px)/1.35 "Zen Maru Gothic","Noto Sans JP",sans-serif;margin:0 0 20px}
+.opts{display:grid;gap:10px}
+.opts button{border-radius:14px;text-align:left;padding:12px 16px;font:500 19px "Noto Sans JP",sans-serif;border-color:var(--line);height:auto}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opts button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
+.typed{display:flex;gap:10px;flex-wrap:wrap}.typed input{flex:1 1 220px;font-size:20px}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft)}
+.fb.good{color:var(--ok);font-weight:700}.fb.bad b{color:var(--red)}
+.next{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.big{font:900 clamp(56px,10vw,96px)/1 "Zen Maru Gothic",sans-serif;color:var(--red)}
+.missed{display:grid;gap:8px;margin:16px 0;padding:0;list-style:none}
+.missed li{background:var(--soft);border-radius:12px;padding:10px 14px}
+.note{font-size:14px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin:14px 0 0}
+.steps div{background:var(--soft);border-radius:14px;padding:14px}
+.steps b{display:block;font:900 15px "Zen Maru Gothic",sans-serif;color:var(--red)}
+section+section{margin-top:44px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute)}
+details summary{cursor:pointer;color:var(--ok);font-weight:700}
+.tform{display:grid;gap:10px;max-width:820px}
+.tform textarea{min-height:180px;font-family:"Noto Sans JP",monospace}
+.err{color:var(--red);font-weight:700}
+.hide{display:none!important}
+pre,.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+.gt{margin:12px 0 4px;font-size:16px}
+.gt th{background:var(--soft);color:var(--ink);font-weight:700}
+.gt td.k{font-weight:700;color:var(--red)}
+.gt td,.gt th{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tip{border-left:4px solid var(--red);background:var(--soft);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.tip b{color:var(--red)}
+.chk{border:2px dashed var(--line);border-radius:16px;padding:16px;margin:20px 0}
+.chk .opts button{font-size:18px}
+.read{max-width:820px}
+.read p{margin:10px 0}
+.stepnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.stepnav button{min-height:38px;padding:0 14px;font-size:14px;border-color:var(--line);font-weight:500}
+.stepnav button.on{border-color:var(--red);background:var(--red);color:#fff;font-weight:700}
+.stepnav button.seen{border-color:var(--ink)}
+.place{background:var(--soft);border-radius:20px;padding:22px;display:grid;gap:10px;margin-bottom:34px}
+.place h2{margin:0}
+.lvl{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700}
+.lvl.k{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.lvl.s{background:color-mix(in srgb,#c78a00 20%,transparent);color:light-dark(#8a5d00,#f0c050)}
+.lvl.n{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><h1>にほんご れんしゅう</h1><small>フェーズ1・ぶんぽう（Japanese grammar）</small></div>
+      <nav><a href="#lessons" id="nav-lessons">レッスン</a><a href="test.html">テスト</a></nav>
+    </div>
+    <input id="sname" type="hidden">
+    <div class="path" id="path"></div>
+  </div>
+</header>
+<main class="wrap" id="app"><p>よみこみちゅう…</p></main>
+<script>
+{
+const IRO='https://www.irodori.jpf.go.jp/en/starter/pdf.html';
+const IROJA='https://www.irodori.jpf.go.jp/starter/pdf.html';
+const TK='https://guidetojapanese.org/learn/grammar/';
+const TSU='https://tsunagarujp.mext.go.jp/';
+const UB='https://study.u-biq.org/';
+const iro=(n,t)=>["いろどり 入門 第"+n+"課「"+t+"」(PDF + audio)",IRO];
+const tk=(p,t)=>["Tae Kim's Guide: "+t,TK+p];
+const ub=(f,t)=>["オンライン日本語学習（U-biq）"+t,UB+f+'.html'];
+const MORE=[["jisho.org：えいご ⇄ にほんごの じしょ",'https://jisho.org/'],["MARUGOTO Plus（こくさいこうりゅうききん）",'https://marugotoweb.jp/ja/index.php'],["みなと（こくさいこうりゅうききんの オンライン コース）",'https://minato-jf.jp/']];
+const TSUN=["つなひろ（文部科学省）：どうしの かつよう・はなしかた",TSU+'nihongo/'];
+const mc=(q,a,w,h)=>({q,a,w,h});
+const ty=(q,t,h)=>({q,t,h});
+
+// Each unit: n, id, jt (Japanese title), t (English title), g (pattern), steps, talk, res, qs, tr
+const UNITS=[
+{id:'u-desu',jt:'です・だ：4つの かたち',t:'Noun + です: is / is not / was / was not',g:'〜です・〜じゃないです・〜でした・〜じゃなかったです',
+ steps:[
+  {h:'めいし ＋ です',he:'Noun + です = "is / am / are"',
+   p:[['です は「is / am / are」です。ていねいな いいかたです。',"です is a polite \"is/am/are\". It never changes for I / you / he."],['ともだちには だ を つかいます。だ を いわない ことも おおいです。',"With friends です becomes だ, and is often dropped completely."]],
+   ex:[['がくせいです。','(I) am a student.'],['あれは ねこです。','That is a cat.'],['がくせいだ。／がくせい。','(casual) Student.']],
+   chk:{q:'ていねいに いうと？｜“This is a book.” (polite)',a:'これは ほんです。',w:['これは ほんだ。','これは ほんます。']}},
+  {h:'4つの かたち',he:'The 4 forms: is / is not / was / was not',
+   p:[['めいしの おわりは 4つに かわります。この かたちを おぼえると、けいようしも どうしも かんたんに なります。',"A noun's ending changes 4 ways. Learn this and the rest of the course follows the same shape."]],
+   tbl:{h:['','ていねい (polite)','カジュアル (casual)'],r:[['is','がくせいです','がくせいだ'],['is not','がくせいじゃないです','がくせいじゃない'],['was','がくせいでした','がくせいだった'],['was not','がくせいじゃなかったです','がくせいじゃなかった']]},
+   tip:['じゃないです は ではありません とも いいます（もっと かたい）。',"じゃないです = ではありません (more formal). Both are correct."],
+   chk:{q:'ただしいのは どれですか。｜“Tanaka-san was not a teacher.” (polite)',a:'たなかさんは せんせいじゃなかったです。',w:['たなかさんは せんせいじゃないでした。','たなかさんは せんせいでしたじゃない。']}},
+  {h:'よく ある まちがい',he:'Common mistakes',
+   p:[['✗ がくせいじゃないでした → ✓ がくせいじゃなかったです',"Past negative: change ない → なかった, then add です."],['✗ わたしは がくせいます → ✓ がくせいです',"ます is only for verbs. Nouns use です."],['✗ がくせいだです → ✓ がくせいです',"だ and です never go together: use one or the other."]]}
+ ],
+ talk:['じぶんの ことを 4つの かたちで いおう：〜です／〜じゃないです／〜でした／〜じゃなかったです。','「わたしは だれ？」ゲーム：「〜ですか」で しつもんして ゆうめいじんを あてよう。'],
+ res:[tk('stateofbeing','Expressing state-of-being'),iro(3,'Nice to meet you.'),ub('01','第1課'),ub('09','第9課 〜でした')],
+ qs:[mc('ただしい ぶんは どれですか。｜“I am not a student.”','がくせいじゃないです。',['がくせいくないです。','がくせいません。','がくせいないです。']),
+     mc('「かれは せんせいです。」を かこに してください。｜“He is a teacher.” → “He was a teacher.”','かれは せんせいでした。',['かれは せんせいました。','かれは せんせいだでした。','かれは せんせいかったです。']),
+     mc('「その ひは にちようびです。」を かこの ひていに してください。｜“That day is Sunday.” → “That day was not Sunday.”','その ひは にちようびじゃなかったです。',['その ひは にちようびじゃないでした。','その ひは にちようびでしたじゃない。','その ひは にちようびくなかったです。']),
+     mc('「これは ねこです。」を カジュアルに いうと？｜“This is a cat.” (casual)','これは ねこだ。',['これは ねこです。','これは ねこます。','これは ねこでした。']),
+     ty('（　）に はいる ことばは？ たなかさんは せんせい（　）。｜“Tanaka-san is a teacher.” (polite)',['です'])],
+ tr:[['I am a student.','わたしはがくせいです'],['It is not a cat.','ねこじゃないです'],['Yesterday was Sunday.','きのうはにちようびでした'],["It wasn't a holiday.",'やすみじゃなかったです'],['Tanaka-san is a teacher.','たなかさんはせんせいです']]},
+
+{id:'u-wa',jt:'じょしの きほん：は・も・が',t:'Particles: the map, then は, も and が',g:'〜は・〜も・〜が（＋ ぜんぶの じょし）',
+ steps:[
+  {h:'じょしって なに？',he:'What particles are, with a map of all of them',
+   p:[['じょしは ことばの あとに つく ちいさい ことばです。その ことばの「やくわり」を しめします。','Particles are small words after a word. They label its job in the sentence.'],['にほんごは ことばの じゅんばんが けっこう じゆうです。じょしが いみを きめるからです。','Word order is quite free in Japanese, because the particles carry the meaning.']],
+   tbl:{h:['じょし','やくわり','れい','ユニット'],r:[['は','topic: as for…','わたしの なまえは アレックスです。','2'],['が','subject: the one that…','ねこが います。','2'],['も','also / too','わたしも いきます。','2'],['か','question','いきますか。','3'],['の','of / \'s','わたしの ほん','4'],['と','and (complete list) / with','パンと たまご・ともだちと','4・11'],['や','and so on','パンや たまご','4'],['を','object (what)','すしを たべます。','11'],['に','to / at (time) / in (exists)','7じに おきます。','11'],['へ','toward','にほんへ いきます。','11'],['で','at (action) / by (means)','バスで いきます。','11'],['から・まで','from・until','9じから 5じまで','11'],['より','than','いぬより おおきい','7'],['から','because','さむいから','15'],['ね','right? / isn\'t it?','いい てんきですね。','15'],['よ','you know (new info)','おいしいですよ。','15']]},
+   tip:['この ユニットでは いちばん だいじな は・も・が を まなびます。ほかの じょしは あとの ユニットで ひとつずつ まなびます。','This unit covers the big three: は, も, が. The others come one by one in later units (see the last column).'],
+   chk:{q:'（　）に はいる ことばは？ わたし（　）すしを たべます。｜Which particle marks the topic “I”?',a:'は',w:['を','の']}},
+  {h:'は ＝ トピック',he:'は (said "wa") = the topic: "As for X…"',
+   p:[['は は「なにに ついて はなすか」を きめます。よみかたは「わ」です。',"は sets the topic: \"As for X, …\". It's written は but said \"wa\"."]],
+   ex:[['わたしの なまえは アレックスです。',"As for my name, it's Alex. (My name is Alex.)"],['きょうは さむいです。',"As for today, it's cold."]]},
+  {h:'も ＝ 〜も',he:'も = "also / too"',
+   p:[['も は は の かわりに つかいます。','も replaces は to mean "also".'],['ひていと いっしょだと「〜も 〜ない」＝ not … either。','With a negative: "not … either".']],
+   ex:[['トムさんは がくせいです。わたしも がくせいです。',"Tom is a student. I'm a student too."],['わたしも いきません。',"I'm not going either."]],
+   chk:{q:'（　）に はいる ことばは？ A：コーヒーが すきです。B：わたし（　）すきです。｜“I like it too.”',a:'も',w:['は','が']}},
+  {h:'が ＝ これが こたえ',he:'が = points at "the one" (new information)',
+   p:[['が は「だれ？ なに？」の こたえを しめします。','が marks the subject as the answer: "X is the one that…".'],['だれ・なに・どれ が しゅご（subject）の とき、いつも が です。は は つかいません。','After question words as subject, always が, never は.']],
+   ex:[['だれが きましたか。— たなかさんが きました。','Who came? — Tanaka-san came.'],['どれが いいですか。','Which one would you like?']]},
+  {h:'は と が：いつ つかう？',he:'は vs が: when to use which',
+   tbl:{h:['ばめん','つかう','れい'],r:[['はなしの トピック','は','わたしは がくせいです。'],['あたらしい じょうほう・こたえ','が','たなかさんが せんせいです。'],['だれ・なに が しゅご','が','だれが いますか。'],['すき・きらい・じょうず・わかる','が','すしが すきです。'],['ある・いる','が','ねこが います。'],['くらべる・ちがいを いう','は','にくは たべますが、さかなは たべません。']]},
+   tip:['まよったら：はじめて でる もの → が、もう しっている もの → は。','Quick rule: brand-new thing → が. Already-known thing → は.'],
+   chk:{q:'（　）に はいる ことばは？ だれ（　）せんせいですか。｜“Who is the teacher?”',a:'が',w:['は','を']}}
+ ],
+ talk:['せんせいの ぶんを きいて、は と が の まちがいを みつけよう。','「わたしも！」ゲーム：おなじなら「わたしも〜」、ちがったら「わたしは〜」。'],
+ res:[tk('particlesintro','Introduction to Particles'),iro(5,'I like udon.'),ub('08','第8課 〜が'),ub('25','第25課 は・だけ・しか')],
+ qs:[mc('（　）に はいる ことばは？ わたしの なまえ（　）アレックスです。｜“My name is Alex.”','は',['が','を','に']),
+     mc('（　）に はいる ことばは？ なに（　）いいですか。｜“What would you like?”','が',['は','を','に']),
+     mc('（　）に はいる ことばは？ すし（　）すきです。｜“I like sushi.”','が',['を','に','で']),
+     mc('（　）に はいる ことばは？ わたし（　）にほんじんじゃないです。｜“I’m not Japanese either.”','も',['は','が','を']),
+     mc('ただしい ぶんは どれですか。｜“Who came?”','だれが きましたか。',['だれは きましたか。','だれを きましたか。','だれも きましたか。']),
+     mc('ただしい ぶんは どれですか。｜“There is a cat.”','ねこが います。',['ねこを います。','ねこに います。','ねこで います。'])],
+ tr:[['I am also a student.','わたしもがくせいです'],['Who is the teacher?','だれがせんせいですか'],['I like sushi.','すしがすきです'],['Today is cold.','きょうはさむいです'],["I'm not going either.",'わたしもいきません']]},
+
+{id:'u-q',jt:'しつもん',t:'Questions: か and question words',g:'〜か・なに・だれ・どこ・いつ・いくら',
+ steps:[
+  {h:'か を つけるだけ',he:'Add か to make a question',
+   p:[['ぶんの さいごに か を つけると しつもんに なります。じゅんばんは かわりません。',"Put か at the end. The word order stays the same: no \"do / does\" like English."],['カジュアルでは か を つかわないで、さいごを あげて いいます：たべる？',"Casually, drop か and raise your voice: たべる？"]],
+   ex:[['がくせいです。→ がくせいですか。','You are a student. → Are you a student?'],['いきます。→ いきますか。','(I) go. → Will you go?']]},
+  {h:'しつもんの ことば',he:'Question words',
+   tbl:{h:['ことば','いみ','れい'],r:[['なに／なん','what','これは なんですか。'],['だれ','who','あの ひとは だれですか。'],['どこ','where','トイレは どこですか。'],['いつ','when','たんじょうびは いつですか。'],['どれ','which one','どれが いいですか。'],['いくら','how much','これは いくらですか。'],['なんじ','what time','いま なんじですか。'],['どう','how','にほんは どうでしたか。'],['どうして','why','どうして にほんごを べんきょうしますか。']]},
+   tip:['なに と なん：です の まえは なん（なんですか）。','なに vs なん: right before です it becomes なん: なんですか.'],
+   chk:{q:'ただしい ぶんは どれですか。｜“Where is the station?”',a:'えきは どこですか。',w:['えきは どれですか。','えきは だれですか。']}},
+  {h:'こたえかた',he:'Answering',
+   p:[['はい（yes）／いいえ（no）の あとに、おなじ どうしや めいしを もう いちど いいます。','Answer はい/いいえ, then repeat the verb or noun. There is no short "yes I do".']],
+   ex:[['がくせいですか。— はい、がくせいです。／いいえ、がくせいじゃないです。','Are you a student? — Yes. / No.'],['たべますか。— はい、たべます。','Do you eat it? — Yes, I do.']],
+   chk:{q:'こたえて ください：コーヒーを のみますか。｜Answer “No”',a:'いいえ、のみません。',w:['いいえ、のみます。','はい、のみません。']}}
+ ],
+ talk:['インタビュー：しつもんの ことばを 8つ つかって せんせいに きこう。','20の しつもん：「はい／いいえ」の しつもんだけで こたえを あてよう。'],
+ res:[tk('question','The Question Marker'),iro(2,"I'm sorry, I don't really understand."),ub('02','第2課 〜ですか'),ub('04','第4課 これ・それ・あれ')],
+ qs:[mc('ただしい しつもんは どれですか。｜“Are you Japanese?”','にほんじんですか。',['ですか にほんじん。','にほんじんか です。','か にほんじんです。']),
+     mc('（　）に はいる ことばは？ たんじょうびは（　）ですか。｜“When is your birthday?”','いつ',['どこ','だれ','なに']),
+     mc('（　）に はいる ことばは？ これは（　）ですか。｜“How much is this?”','いくら',['いつ','どの','だれ']),
+     mc('（　）に はいる ことばは？ あの ひとは（　）ですか。｜“Who is that person?”','だれ',['どこ','なん','どれ']),
+     mc('（　）に はいる ことばは？ これは（　）ですか。｜“What is this?”','なん',['なに','どう','いつ'],'です の まえは なん。'),
+     mc('こたえて ください：がくせいですか。｜Answer “No”','いいえ、がくせいじゃないです。',['いいえ、がくせいです。','はい、がくせいじゃないです。','いいえ、がくせいません。'])],
+ tr:[['What is this?','これはなんですか'],['Where is the toilet?','トイレはどこですか'],['When is your birthday?','たんじょうびはいつですか'],['Who is that person?','あのひとはだれですか'],['How was Japan?','にほんはどうでしたか']]},
+
+{id:'u-ko',jt:'こそあど・の・たくさん',t:'This/that, の, and saying several things',g:'これ・この・ここ／AのB／AとB・AやB・AもBも',
+ steps:[
+  {h:'こ・そ・あ・ど',he:'This / that / that over there / which',
+   tbl:{h:['','こ (near me)','そ (near you)','あ (far)','ど (?)'],r:[['もの (thing)','これ','それ','あれ','どれ'],['＋ めいし','この ほん','その ほん','あの ほん','どの ほん'],['ばしょ (place)','ここ','そこ','あそこ','どこ']]},
+   p:[['これ・それ・あれ は ひとりで つかいます。この・その・あの の あとには かならず めいしが きます。','これ stands alone. この must have a noun after it.']],
+   chk:{q:'ただしい ぶんは どれですか。｜“This book is interesting.”',a:'この ほんは おもしろいです。',w:['これ ほんは おもしろいです。','これの ほんは おもしろいです。']}},
+  {h:'の ＝ AのB',he:'の joins two nouns: owner, type, place',
+   p:[['の は ふたつの めいしを つなげます。まえの ことばが うしろを せつめいします。',"の joins two nouns. The first describes the second: \"X's Y\" or \"Y of X\"."]],
+   ex:[['わたしの かばん','my bag'],['にほんごの ほん','a Japanese-language book'],['とうきょうの ともだち','a friend in Tokyo'],['それは わたしのです。','That one is mine. (の = "mine")']]},
+  {h:'たくさん いう',he:'Saying several things: と・や・も・たち',
+   p:[['めいしは ひとつでも たくさんでも おなじ かたちです：ねこ ＝ a cat / cats。','Nouns don\'t change for plural: ねこ = a cat or cats. Use と, や or a number to show more.']],
+   tbl:{h:['かたち','いみ','れい'],r:[['A と B','A and B (that\'s all)','パンと たまごを たべました。'],['A や B (など)','A, B, and so on','パンや たまごを たべました。'],['A も B も','both A and B','いぬも ねこも すきです。'],['A も B も ＋ ひてい','neither A nor B','いぬも ねこも すきじゃないです。'],['ひと ＋ たち','people (plural)','わたしたち、こどもたち']]},
+   chk:{q:'（　）に はいる ことばは？ いぬ（　）ねこ（　）すきです。｜“I like both dogs and cats.”',a:'も・も',w:['と・と','や・や']}}
+ ],
+ talk:['ミステリーバッグ：さわって「これは なんですか」「だれのですか」と きこう。','れいぞうこの なかみを「と」と「や」で せつめいしよう。'],
+ res:[tk('nounparticles','Noun-related Particles'),iro(16,'How much is this?'),ub('04','第4課 これ・それ・あれ'),ub('05','第5課 〜の〜')],
+ qs:[mc('ただしい ぶんは どれですか。｜“This bag is mine.”','この かばんは わたしのです。',['これ かばんは わたしのです。','この かばんは わたしです。','これの かばんは わたしの。']),
+     mc('“over there (a place)” は どれですか。｜Which word?','あそこ',['あれ','あの','そこ']),
+     mc('（　）に はいる ことばは？ にほんご（　）せんせい｜“Japanese teacher”','の',['が','と','を']),
+     mc('（　）に はいる ことばは？ パン（　）たまごを かいました。｜“I bought bread and eggs (only those).”','と',['や','も','の']),
+     mc('（　）に はいる ことばは？ りんご（　）バナナなどを かいました。｜“I bought apples, bananas, and such.”','や',['と','も','が']),
+     mc('ただしい ぶんは どれですか。｜“I like neither meat nor fish.”','にくも さかなも すきじゃないです。',['にくと さかなと すきじゃないです。','にくや さかなが すきです。','にくも さかなも すきです。'])],
+ tr:[['That book is mine.','そのほんはわたしのです'],['Whose bag is this?','これはだれのかばんですか'],['I ate bread and eggs.','パンとたまごをたべました'],['I like both dogs and cats.','いぬもねこもすきです'],['Where is the station?','えきはどこですか']]},
+
+{id:'u-num',jt:'かず・じかん・ようび',t:'Numbers, time and days',g:'〜じ・〜ふん・〜ようび・〜えん',
+ steps:[
+  {h:'かず',he:'Numbers (＊ = sound changes, learn these)',
+   tbl:{h:['かず','よみかた','かず','よみかた'],r:[['1','いち','100','ひゃく'],['2','に','300','さんびゃく ＊'],['3','さん','600','ろっぴゃく ＊'],['4','よん／し','800','はっぴゃく ＊'],['5','ご','1,000','せん'],['6','ろく','3,000','さんぜん ＊'],['7','なな／しち','8,000','はっせん ＊'],['8','はち','10,000','いちまん'],['9','きゅう／く','',''],['10','じゅう','','']]},
+   chk:{q:'300 は なんと よみますか。｜How do you say 300?',a:'さんびゃく',w:['さんひゃく','さんぴゃく']}},
+  {h:'じかん',he:'Telling the time',
+   tbl:{h:['','よみかた'],r:[['4:00','よじ ＊'],['7:00','しちじ ＊'],['9:00','くじ ＊'],['7:30','しちじはん (はん = half)'],['1ぷん・2ふん・3ぷん','minutes: ぷん / ふん change'],['5ふん・10ぷん','5 min, 10 min']]},
+   ex:[['いま なんじですか。— さんじはんです。',"What time is it? — It's 3:30."],['9じから 5じまで','from 9 to 5']]},
+  {h:'ようび・ひにち',he:'Days of the week and dates',
+   tbl:{h:['ようび','','ひにち',''],r:[['げつようび','Mon','ついたち','1st ＊'],['かようび','Tue','ふつか','2nd'],['すいようび','Wed','みっか','3rd'],['もくようび','Thu','よっか','4th'],['きんようび','Fri','いつか','5th'],['どようび','Sat','とおか','10th'],['にちようび','Sun','はつか','20th ＊']]},
+   tip:['つき：しがつ（4月）、しちがつ（7月）、くがつ（9月）に ちゅうい。','Months: watch しがつ (Apr), しちがつ (Jul), くがつ (Sep).'],
+   chk:{q:'“Wednesday” は どれですか。｜Which word?',a:'すいようび',w:['もくようび','きんようび']}}
+ ],
+ talk:['いっしゅうかんの よていを ようびと じかんで はなそう。','かいもの ロールプレイ：「これは いくらですか」と きいて はらおう。'],
+ res:[tk('numbers','Numbers and Counting'),iro(9,"Lunch is from noon to 1 o'clock."),iro(16,'How much is this?'),ub('03','第3課 かず'),ub('07','第7課 ひづけ'),ub('nichiji','ひづけと じかん')],
+ qs:[mc('4:00 は なんと よみますか。｜How do you say 4:00?','よじ',['しじ','よんじ','よっじ']),
+     mc('9:00 は なんと よみますか。｜How do you say 9:00?','くじ',['きゅうじ','くうじ','きゅじ']),
+     mc('7:30 は なんと よみますか。｜How do you say 7:30?','しちじはん',['ななじはん','しちじさんじゅう','なのかはん']),
+     mc('“Monday” は にほんごで なんと いいますか。｜Monday','げつようび',['かようび','すいようび','にちようび']),
+     mc('8,000 は なんと よみますか。｜How do you say 8,000?','はっせん',['はちせん','はちぜん','やせん']),
+     mc('4月 は なんと よみますか。｜April','しがつ',['よんがつ','よがつ','しげつ']),
+     mc('“the 1st” of the month は？｜1日','ついたち',['いちにち','ひとひ','いちび'])],
+ tr:[["It's 7:30 now.",'いましちじはんです'],["There's a test on Monday.",'げつようびにテストがあります'],['How much is this?','これはいくらですか','いくらですか'],["It's 300 yen.",'さんびゃくえんです'],['What time is it now?','いまなんじですか']]},
+
+{id:'u-adj',jt:'けいようし：い と な',t:'Adjectives: い and な',g:'たかい・たかくない・たかかった／しずかな',
+ steps:[
+  {h:'2しゅるいの けいようし',he:'Two kinds of adjectives',
+   p:[['い けいようし は い で おわります：たかい、おいしい、さむい。','い-adjectives end in い: たかい, おいしい, さむい.'],['な けいようし は めいしの まえで な が つきます：しずかな まち、きれいな へや。','な-adjectives take な before a noun: しずかな まち.'],['ちゅうい：きれい・きらい・ゆうめい は い で おわりますが、な けいようし です。','Careful: きれい, きらい, ゆうめい look like い-adjectives but are な.']],
+   ex:[['たかい くるま','an expensive car'],['しずかな まち','a quiet town'],['この くるまは たかいです。','This car is expensive.']],
+   chk:{q:'ただしいのは どれですか。｜“a pretty room”',a:'きれいな へや',w:['きれい へや','きれいの へや']}},
+  {h:'い けいようしの 4つの かたち',he:'The 4 forms of い-adjectives',
+   tbl:{h:['','かたち','れい'],r:[['is','〜い (です)','たかいです'],['is not','〜くない (です)','たかくないです'],['was','〜かった (です)','たかかったです'],['was not','〜くなかった (です)','たかくなかったです']]},
+   tip:['とくべつ：いい → よくない・よかった・よくなかった。','Exception: いい → よくない / よかった / よくなかった.'],
+   chk:{q:'ただしいのは どれですか。｜“Yesterday was cold.”',a:'きのうは さむかったです。',w:['きのうは さむいでした。','きのうは さむいかったです。']}},
+  {h:'な けいようしの 4つの かたち',he:'な-adjectives change like nouns (Unit 1)',
+   tbl:{h:['','かたち','れい'],r:[['is','〜です／だ','しずかです'],['is not','〜じゃないです','しずかじゃないです'],['was','〜でした／だった','しずかでした'],['was not','〜じゃなかったです','しずかじゃなかったです']]},
+   chk:{q:'ただしいのは どれですか。｜“I am not free today.”',a:'きょうは ひまじゃないです。',w:['きょうは ひまくないです。','きょうは ひまないです。']}}
+ ],
+ talk:['すきな えいが・ゲーム・レストランを けいようしで ひょうろんしよう。','せつめいして かこう：にほんごだけで えを せつめいしよう。'],
+ res:[tk('adjectives','Adjectives'),iro(14,"It's a big building, isn't it."),ub('14','第14課 い けいようし'),ub('15','第15課 な けいようし'),ub('22','第22課 けいようしの かこ')],
+ qs:[mc('「この くるまは たかいです。」を ひていに してください。｜“This car is expensive.” → “This car is not expensive.”','この くるまは たかくないです。',['この くるまは たかいじゃないです。','この くるまは たかないです。','この くるまは たかくです。']),
+     mc('「ラーメンは おいしいです。」を かこに してください。｜“The ramen is delicious.” → “The ramen was delicious.”','ラーメンは おいしかったです。',['ラーメンは おいしいでした。','ラーメンは おいしくでした。','ラーメンは おいしだったです。']),
+     mc('「この まちは しずかです。」を ひていに してください。｜“This town is quiet.” → “This town is not quiet.”','この まちは しずかじゃないです。',['この まちは しずかくないです。','この まちは しずかないです。','この まちは しずくないです。']),
+     mc('「へやは きれいです。」を かこに してください。｜“The room is clean.” → “The room was clean.”','へやは きれいでした。',['へやは きれかったです。','へやは きれいかったです。','へやは きれくでした。'],'きれい は な けいようし。'),
+     mc('「てんきは いいです。」を ひていに してください。｜“The weather is good.” → “The weather is not good.”','てんきは よくないです。',['てんきは いくないです。','てんきは いいじゃないです。','てんきは いいないです。']),
+     mc('ただしいのは どれですか。｜“a quiet town”','しずかな まち',['しずか まち','しずかい まち','しずかの まち'])],
+ tr:[['This ramen is delicious.','このラーメンはおいしいです'],['The test was not difficult.','テストはむずかしくなかったです'],["It's a quiet town.",'しずかなまちです'],['The movie was interesting.','えいがはおもしろかったです'],["It wasn't good.",'よくなかったです']]},
+
+{id:'u-cmp',jt:'くらべる：より・ほう・いちばん',t:'Comparing: bigger, smaller, the most',g:'AはBより〜・Aのほうが〜・〜でいちばん〜',
+ steps:[
+  {h:'A は B より 〜',he:'A is more ~ than B',
+   p:[['より ＝ than。けいようしは かわりません（bigger も おおきい です）。','より = "than". The adjective itself doesn\'t change: there is no "-er".']],
+   ex:[['とうきょうは おおさかより おおきいです。','Tokyo is bigger than Osaka.'],['いぬは ねこより おおきいです。','Dogs are bigger than cats.']],
+   chk:{q:'ただしい ぶんは どれですか。｜“Summer is hotter than spring.”',a:'なつは はるより あついです。',w:['はるは なつより あついです。','なつより はるは あついです。']}},
+  {h:'どちらが？ 〜のほうが',he:'Which is more…? — X のほうが',
+   p:[['ふたつを くらべる しつもん：A か B、どちら（どっち）が 〜ですか。どっち は カジュアルです。','Asking about two things: A か B、どちら／どっちが ~ですか。 (どっち is casual.)'],['こたえ：A の ほうが 〜です。','Answer: A のほうが ~です (A is more ~).']],
+   ex:[['すしか ラーメン、どちらが すきですか。','Which do you like more, sushi or ramen?'],['すしか ラーメン、どっちが すき？','(casual) Sushi or ramen, which do you like?'],['すしの ほうが すきです。','I like sushi more.']]},
+  {h:'いちばん・ほど・はんたいの ことば',he:'The most, not as … as, and opposites',
+   tbl:{h:['かたち','いみ','れい'],r:[['〜で いちばん','the most ~ in …','にほんで いちばん たかい やまは ふじさんです。'],['A は B ほど 〜ない','A is not as ~ as B','おおさかは とうきょうほど おおきくないです。'],['おなじぐらい','about the same','ふたりは おなじぐらい せが たかいです。'],['おおきい ⇄ ちいさい','big ⇄ small',''],['たかい ⇄ やすい／ひくい','expensive ⇄ cheap / tall ⇄ short',''],['ながい ⇄ みじかい','long ⇄ short','']]},
+   chk:{q:'（　）に はいる ことばは？ くだものの なかで（　）すきなのは りんごです。｜“The fruit I like most is apples.”',a:'いちばん',w:['より','ほう']}}
+ ],
+ talk:['くらべっこ：ふたつの くにや たべものを「より」と「ほう」で くらべよう。','ランキング：「いちばん〜」で すきな ものの ランキングを つくろう。'],
+ res:[tk('adjectives','Adjectives'),iro(14,"It's a big building, isn't it.")],
+ qs:[mc('ただしい ぶんは どれですか。｜“Tokyo is bigger than Osaka.”','とうきょうは おおさかより おおきいです。',['おおさかは とうきょうより おおきいです。','とうきょうより おおさかは おおきいです。','とうきょうは おおさかより おおきかったです。']),
+     mc('（　）に はいる ことばは？ いぬか ねこ、（　）が すきですか。｜“Which do you like more, dogs or cats?”','どちら',['どこ','だれ','いつ'],'どちら（カジュアル：どっち）＝ which of the two.'),
+     mc('（　）に はいる ことばは？ ねこの（　）が すきです。｜“I like cats more.”','ほう',['より','いちばん','も']),
+     mc('「ちいさい」の はんたいは？｜Opposite of “small”','おおきい',['みじかい','ひくい','やすい']),
+     mc('ただしい ぶんは どれですか。｜“Osaka is not as big as Tokyo.”','おおさかは とうきょうほど おおきくないです。',['おおさかは とうきょうほど おおきいです。','とうきょうは おおさかほど おおきくないです。','おおさかは とうきょうほど おおきかったです。']),
+     ty('（　）に はいる ことばは？ にほんで（　）たかい やまは ふじさんです。｜“The tallest mountain in Japan is Mt Fuji.”',['いちばん'])],
+ tr:[['Tokyo is bigger than Osaka.','とうきょうはおおさかよりおおきいです'],['Which is cheaper?','どちらがやすいですか','どっちがやすいですか'],['I like sushi more.','すしのほうがすきです'],['This is the smallest.','これがいちばんちいさいです'],['Summer is hotter than winter.','なつはふゆよりあついです']]},
+
+{id:'u-verb',jt:'どうし：3つの グループ',t:'Verbs: groups and the ます form',g:'たべる → たべます・のむ → のみます',
+ steps:[
+  {h:'どうしは さいご',he:'The verb always comes last',
+   p:[['にほんごの ぶんは どうしで おわります。','Japanese sentences end with the verb: "I sushi eat."'],['じしょけい ＝ カジュアル、ます けい ＝ ていねい。いみは おなじです。','Dictionary form = casual. ます form = polite. Same meaning.']],
+   ex:[['すしを たべる。／すしを たべます。','(I) eat sushi.']]},
+  {h:'3つの グループ',he:'Three verb groups',
+   tbl:{h:['グループ','みわけかた','じしょけい → ます'],r:[['る どうし','〜いる／〜える で おわる ことが おおい','たべる → たべます、みる → みます'],['う どうし','ほかの ぜんぶ','のむ → のみます、いく → いきます'],['ふきそく','2つだけ','する → します、くる → きます']]},
+   p:[['る どうし：る を とって ます。う どうし：さいごの う-おとを い-おとに して ます（む→み、く→き、う→い）。','る-verbs: drop る + ます. う-verbs: change the last sound u → i, then + ます.'],['ちゅうい：かえる (go home)・はいる・はしる・しる は う どうし です。','Watch out: かえる, はいる, はしる, しる look like る-verbs but are う-verbs.']],
+   chk:{q:'「のむ」の ます けいは？｜polite form of “drink”',a:'のみます',w:['のむます','のまます']}},
+  {h:'よく つかう どうし',he:'The most common verbs',
+   tbl:{h:['じしょけい','ます','いみ'],r:[['たべる','たべます','eat'],['のむ','のみます','drink'],['いく','いきます','go'],['くる','きます','come'],['する','します','do'],['みる','みます','see / watch'],['かう','かいます','buy'],['よむ','よみます','read'],['はなす','はなします','speak'],['かえる','かえります','go home']]},
+   chk:{q:'「かえる」(go home) の ます けいは？｜careful!',a:'かえります',w:['かえます','かえるます']}}
+ ],
+ talk:['いちにちの ルーティンを ます けいで はなそう。','ジェスチャーゲーム：せんせいの ジェスチャーを みて どうしを いおう。'],
+ res:[tk('verbs','Verb Basics'),tk('polite','Polite Form and Verb Stems'),TSUN,ub('katsuyo1','どうしの かつよう')],
+ qs:[mc('「たべる」の ます けいは？｜polite form','たべます',['たべります','たべるます','たびます']),
+     mc('「いく」の ます けいは？｜polite form','いきます',['いくます','いけます','いかます']),
+     mc('「する」の ます けいは？｜polite form','します',['すります','するます','さます']),
+     mc('「くる」の ます けいは？｜polite form','きます',['くります','こます','くます']),
+     mc('う どうしは どれですか。｜Which is a う-verb?','はいる',['たべる','みる','ねる']),
+     ty('「かう」の ます けいは？｜polite form of “buy”',['かいます'])],
+ tr:[['I eat sushi.','すしをたべます'],['I drink coffee.','コーヒーをのみます'],['I go home.','うちにかえります','いえにかえります'],['I read a book.','ほんをよみます'],['I speak Japanese.','にほんごをはなします']]},
+
+{id:'u-neg',jt:'ひてい：いろいろな「ない」',t:'Negatives: every kind of "not"',g:'〜ない・〜ません・ぜんぜん・まだ・〜ないでください',
+ steps:[
+  {h:'ぜんぶの ひてい',he:'Every "not" in one table',
+   tbl:{h:['','カジュアル','ていねい','かたい'],r:[['めいし・な','がくせいじゃない','がくせいじゃないです','がくせいではありません'],['い けいようし','たかくない','たかくないです','たかくありません'],['る どうし','たべない','たべません',''],['う どうし','のまない','のみません',''],['する／くる','しない／こない','しません／きません',''],['ある','ない','ありません','']]},
+   p:[['ポイント：さいごが ない に なったら、い けいようしと おなじに かわります（ない → なかった）。','Key idea: anything ending in ない changes like an い-adjective: ない → なかった.']]},
+  {h:'どうしの ない けい',he:'Making the ない form of verbs',
+   p:[['る どうし：る を とって ない（たべる → たべない）。','る-verbs: drop る + ない.'],['う どうし：う-おとを あ-おとに して ない（のむ → のまない、かく → かかない）。','う-verbs: u-sound → a-sound + ない.'],['う で おわる どうしは わ：かう → かわない。','Verbs ending in う use わ: かう → かわない.'],['とくべつ：ある → ない、する → しない、くる → こない。','Special: ある → ない, する → しない, くる → こない.']],
+   chk:{q:'「かう」の ない けいは？｜casual “don’t buy”',a:'かわない',w:['かあない','かいない']}},
+  {h:'いろいろな ひてい',he:'Different kinds of negatives',
+   tbl:{h:['かたち','いみ','れい'],r:[['ぜんぜん 〜ない','not at all','ぜんぜん わかりません。'],['あまり 〜ない','not very / not much','あまり たべません。'],['なにも 〜ない','nothing','なにも ありません。'],['だれも 〜ない','nobody','だれも いません。'],['どこにも 〜ない','nowhere','どこにも いきません。'],['まだ 〜ていない','not yet','まだ たべていません。'],['〜ないでください','please don\'t','わすれないでください。']]},
+   tip:['ぜんぜん・あまり・なにも は いつも ひていと いっしょに つかいます。','ぜんぜん, あまり and なにも always need a negative ending.'],
+   chk:{q:'ただしい ぶんは どれですか。｜“I don’t understand at all.”',a:'ぜんぜん わかりません。',w:['ぜんぜん わかります。','あまり わかります。']}}
+ ],
+ talk:['「ぜんぜん・あまり・まだ」を つかって じぶんの ことを はなそう。','クラスの ルールを「〜ないでください」で 5つ つくろう。'],
+ res:[tk('negativeverbs','Negative Verbs'),TSUN,ub('02','第2課 〜じゃありません'),ub('10','第10課')],
+ qs:[mc('「たべる」の ない けいは？｜casual “don’t eat”','たべない',['たべらない','たべかない','たばない']),
+     mc('「のむ」の ない けいは？｜casual “don’t drink”','のまない',['のみない','のむない','のめない']),
+     mc('「ある」の ない けいは？｜casual “there isn’t”','ない',['あらない','ありない','あない']),
+     mc('「くる」の ない けいは？｜casual “don’t come”','こない',['くない','きない','くらない']),
+     mc('（　）に はいる ことばは？ （　）たべていません。｜“I haven’t eaten yet.”','まだ',['もう','ぜんぜん','なにも']),
+     mc('ただしい ぶんは どれですか。｜“Nobody is here.”','だれも いません。',['だれが いません。','だれも います。','だれは いません。']),
+     mc('ただしい ぶんは どれですか。｜“Please don’t open the window.”','まどを あけないでください。',['まどを あけてください。','まどを あけませんください。','まどを あけないです。'])],
+ tr:[["I don't eat meat.",'にくをたべません','にくはたべません'],["I don't understand at all.",'ぜんぜんわかりません'],['There is nothing.','なにもありません','なにもないです'],["I haven't eaten yet.",'まだたべていません'],["Please don't forget.",'わすれないでください']]},
+
+{id:'u-past',jt:'かこ：おわりを かえる',t:'Past tense, and the ending changer',g:'〜ました・〜た・〜なかった',
+ steps:[
+  {h:'ていねいな かこ',he:'Polite past: ます → ました',
+   tbl:{h:['','いま (now)','かこ (past)'],r:[['する','します','しました'],['しない','しません','しませんでした']]},
+   ex:[['きのう えいがを みました。','I watched a movie yesterday.'],['しゅくだいを しませんでした。',"I didn't do my homework."]]},
+  {h:'カジュアルな かこ（た けい）',he:'Casual past: the た form',
+   p:[['た けいは て けい（ユニット12）と おなじ つくりかた。て → た、で → だ。','Make it like the て-form, then て → た, で → だ.']],
+   tbl:{h:['じしょけい','た けい','ルール'],r:[['たべる','たべた','る → た'],['のむ','のんだ','む・ぶ・ぬ → んだ'],['かう','かった','う・つ・る → った'],['かく','かいた','く → いた'],['はなす','はなした','す → した'],['いく','いった','とくべつ'],['する／くる','した／きた','ふきそく']]},
+   chk:{q:'「よむ」の た けいは？｜casual past of “read”',a:'よんだ',w:['よみた','よった']}},
+  {h:'おわりを かえる：まとめ',he:'The ending changer: everything in one chart',
+   tbl:{h:['','いま','いまの ひてい','かこ','かこの ひてい'],r:[['めいし','がくせいだ','がくせいじゃない','がくせいだった','がくせいじゃなかった'],['な','しずかだ','しずかじゃない','しずかだった','しずかじゃなかった'],['い','たかい','たかくない','たかかった','たかくなかった'],['どうし','たべる','たべない','たべた','たべなかった'],['ていねい','たべます','たべません','たべました','たべませんでした']]},
+   tip:['い けいようしや ない の あとに です を つけると ていねいに なります：たかくなかったです。','Add です after い-adjective or ない endings to make them polite: たかくなかったです.'],
+   chk:{q:'ただしいのは どれですか。｜“I didn’t go to school.” (casual)',a:'がっこうに いかなかった。',w:['がっこうに いきなかった。','がっこうに いくなかった。']}}
+ ],
+ talk:['しゅうまつ インタビュー：「なにを しましたか」。','ふたつの ほんとうと ひとつの うそ（かこけい）。'],
+ res:[tk('past_tense','Past Tense'),iro(17,'I went to see a movie.'),TSUN,ub('09','第9課 〜ました')],
+ qs:[mc('「すしを たべます。」を かこに してください。｜“I eat sushi.” → “I ate sushi.”','すしを たべました。',['すしを たべます。','すしを たべませんでした。','すしを たべでした。']),
+     mc('「テレビを みます。」を かこの ひていに してください。｜“I watch TV.” → “I didn’t watch TV.”','テレビを みませんでした。',['テレビを みました。','テレビを みないでした。','テレビを みませんだ。']),
+     mc('「のむ」の た けいは？｜casual “drank”','のんだ',['のみた','のった','のむた']),
+     mc('「かう」の た けいは？｜casual “bought”','かった',['かいた','かんだ','かうた']),
+     mc('「いく」の た けいは？｜casual “went”','いった',['いいた','いきた','いんだ']),
+     mc('ただしいのは どれですか。｜“The bag wasn’t expensive.” (casual)','かばんは たかくなかった。',['かばんは たかいじゃなかった。','かばんは たかくないだった。','かばんは たかかったない。']),
+     ty('（　）に はいる ことばは？ きのう、えいがを み（　）。｜“I watched a movie yesterday.” (polite)',['ました'])],
+ tr:[['I watched a movie yesterday.','きのうえいがをみました'],["I didn't do my homework.",'しゅくだいをしませんでした'],['I went to Tokyo.','とうきょうにいきました','とうきょうへいきました'],['What did you do last weekend?','せんしゅうまつなにをしましたか','せんしゅうまつはなにをしましたか'],["It wasn't expensive.",'たかくなかったです']]},
+
+{id:'u-part',jt:'じょし：を・に・へ・で・と',t:'Particles with verbs',g:'〜を・〜に・〜へ・〜で・〜と・〜から〜まで',
+ steps:[
+  {h:'を ＝ なにを？',he:'を marks what the action is done to',
+   p:[['を は「wo」と かきますが「お」と よみます。','Written を, said "o".']],
+   ex:[['すしを たべます。','eat sushi'],['にほんごを べんきょうします。','study Japanese']]},
+  {h:'に・へ ＝ どこへ？ いつ？',he:'に / へ: destination, time, existence',
+   tbl:{h:['','つかいかた','れい'],r:[['に','いく ところ (to)','がっこうに いきます。'],['へ','いく ほうこう (toward)','にほんへ いきます。'],['に','じかん・ひにち (at / on)','7じに おきます。'],['に','ある・いる ばしょ (at / in)','へやに ねこが います。'],['に','あいて (to someone)','ともだちに でんわします。']]},
+   tip:['きょう・あした・まいにち・いま には に を つけません。','No に after きょう, あした, まいにち, いま.'],
+   chk:{q:'（　）に はいる ことばは？ 9じ（　）ねます。｜“I go to bed at 9.”',a:'に',w:['で','を']}},
+  {h:'で・と・から／まで',he:'で: where it happens and by what means',
+   tbl:{h:['','つかいかた','れい'],r:[['で','する ばしょ (at)','としょかんで べんきょうします。'],['で','どうぐ・ほうほう (by / with)','バスで いきます。'],['と','いっしょに (with)','ともだちと いきます。'],['から・まで','from・until','9じから 5じまで はたらきます。']]},
+   p:[['に と で：「いる・ある」は に、「なにかを する」は で。','Being somewhere = に. Doing something somewhere = で.']],
+   chk:{q:'（　）に はいる ことばは？ レストラン（　）ばんごはんを たべます。｜“I eat dinner at a restaurant.”',a:'で',w:['に','を']}}
+ ],
+ talk:['へいじつの いちにちを じょしに ちゅういして はなそう。','じょしの まちがいさがし：せんせいの ぶんの まちがいを みつけよう。'],
+ res:[tk('verbparticles','Particles used with verbs'),iro(9,"Lunch is from noon to 1 o'clock."),ub('08','第8課 〜に、から・まで'),ub('13','第13課 〜に〜が あります'),ub('19','第19課 〜で')],
+ qs:[ty('（　）に はいる ことばは？ パン（　）たべます。｜“I eat bread.”',['を']),
+     ty('（　）に はいる ことばは？ 7じ（　）おきます。｜“I get up at 7.”',['に']),
+     ty('（　）に はいる ことばは？ としょかん（　）べんきょうします。｜“I study at the library.”',['で']),
+     ty('（　）に はいる ことばは？ がっこう（　）いきます。｜“I go to school.”',['に','へ']),
+     mc('（　）に はいる ことばは？ バス（　）いきます。｜“I go by bus.”','で',['に','を','と']),
+     mc('（　）に はいる ことばは？ ともだち（　）えいがを みます。｜“I watch a movie with a friend.”','と',['に','を','で']),
+     mc('（　）に はいる ことばは？ へや（　）ねこが います。｜“There is a cat in the room.”','に',['で','を','へ']),
+     mc('ただしい ぶんは どれですか。｜“I study Japanese at school every day.”','まいにち がっこうで にほんごを べんきょうします。',['べんきょうします にほんごを まいにち がっこうで。','がっこうに まいにち にほんごで べんきょうします。','まいにちに がっこうで にほんごを べんきょうします。'])],
+ tr:[['I get up at 7 every morning.','まいあさしちじにおきます'],['I go to school by bus.','バスでがっこうにいきます','バスでがっこうへいきます'],['I study Japanese at the library.','としょかんでにほんごをべんきょうします'],['I watched a movie with a friend.','ともだちとえいがをみました'],['I work from 9 to 5.','くじからごじまではたらきます']]},
+
+{id:'u-te',jt:'て形',t:'The て-form: requests, "-ing", and linking',g:'〜てください・〜ています・〜て、〜',
+ steps:[
+  {h:'て形の つくりかた',he:'Making the て-form',
+   tbl:{h:['おわり','て形','れい'],r:[['る どうし','る → て','たべる → たべて'],['う・つ・る','→ って','かう → かって、まつ → まって'],['む・ぶ・ぬ','→ んで','のむ → のんで'],['く','→ いて','かく → かいて'],['ぐ','→ いで','およぐ → およいで'],['す','→ して','はなす → はなして'],['とくべつ','','いく → いって、する → して、くる → きて']]},
+   chk:{q:'「まつ」の て形は？｜て-form of “wait”',a:'まって',w:['まちて','まんで']}},
+  {h:'〜てください',he:'Asking: 〜てください = please do',
+   ex:[['まどを あけてください。','Please open the window.'],['もう いちど いってください。','Please say it again.'],['ちょっと まってください。','Please wait a moment.']],
+   p:[['ものが ほしい ときは「〜を ください」：みずを ください。','For a thing, use を ください: みずを ください.']]},
+  {h:'〜ています・つなげる',he:'〜ています (doing now / ongoing) and linking actions',
+   tbl:{h:['かたち','いみ','れい'],r:[['て ＋ います','doing now','いま ゲームを しています。'],['て ＋ います','ongoing state','とうきょうに すんでいます。'],['〜て、〜て、〜ます','and then…','おきて、シャワーを あびて、がっこうに いきます。']]},
+   chk:{q:'ただしい ぶんは どれですか。｜“It is raining.”',a:'あめが ふっています。',w:['あめが ふります いま。','あめが ふってです。']}}
+ ],
+ talk:['レストラン ロールプレイ：ちゅうもん、おみず、おかいけい。','えを みて「だれが なにを していますか」。'],
+ res:[tk('compound','Compound Sentences'),tk('teform','Other uses of the te-form'),iro(10,'Please lend me the stapler.'),ub('26','第26課 〜てください'),ub('29','第29課 〜ています')],
+ qs:[mc('「たべる」の て形は？｜て-form','たべて',['たべって','たべいて','たべんで']),
+     mc('「のむ」の て形は？｜て-form','のんで',['のみて','のって','のむて']),
+     mc('「かく」の て形は？｜て-form','かいて',['かって','かきて','かんで']),
+     mc('「いく」の て形は？｜て-form','いって',['いいて','いきて','いんで'],'いく は とくべつ。'),
+     mc('ただしい ぶんは どれですか。｜“Please open the window.”','まどを あけてください。',['まどを あけるください。','まどを あけてです。','まどを あけましてください。']),
+     mc('ただしい ぶんは どれですか。｜“I’m playing a game right now.”','いま、ゲームを しています。',['いま、ゲームを します。','いま、ゲームを しました。','いま、ゲームを してです。']),
+     ty('「よむ」の て形は？｜て-form',['よんで'])],
+ tr:[['Please open the window.','まどをあけてください'],['Please wait a moment.','ちょっとまってください','すこしまってください'],['Water, please.','みずをください','おみずをください'],['My older brother lives in Tokyo.','あにはとうきょうにすんでいます'],['I get up, take a shower, and go to school.','おきてシャワーをあびてがっこうにいきます']]},
+
+{id:'u-jita',jt:'じどうし・たどうし',t:'"I opened it" vs "it opened": verb pairs',g:'まどを あける／まどが あく',
+ steps:[
+  {h:'2つの どうし',he:'Two verbs for one action',
+   p:[['たどうし ＝ だれかが なにかを する。を を つかいます：まどを あけます。','Transitive: someone does it to something. Uses を: まどを あけます (I open the window).'],['じどうし ＝ ものが じぶんで そう なる。が を つかいます：まどが あきます。','Intransitive: the thing happens by itself. Uses が: まどが あきます (the window opens).']],
+   ex:[['わたしが まどを あけました。','I opened the window.'],['かぜで まどが あきました。','The window opened (because of the wind).']],
+   chk:{q:'（　）に はいる ことばは？ ドアが（　）。｜“The door closed (by itself).”',a:'しまりました',w:['しめました','しめてください']}},
+  {h:'よく つかう ペア',he:'Common pairs',
+   tbl:{h:['じどうし (が)','たどうし (を)','いみ'],r:[['あく','あける','open'],['しまる','しめる','close'],['つく','つける','turn on'],['きえる','けす','go off / turn off'],['はじまる','はじめる','start'],['おわる','おえる','end'],['こわれる','こわす','break'],['おちる','おとす','fall / drop'],['はいる','いれる','go in / put in'],['でる','だす','come out / take out']]},
+   tip:['が の どうしは「ものが」、を の どうしは「ひとが ものを」。','が-verbs describe what happened. を-verbs say who did it.']},
+  {h:'じょうたい：〜ています',he:'Describing a state: が + て-form + います',
+   p:[['じどうし ＋ ています で、いまの ようすを いいます。','Intransitive + ています describes how things are now.']],
+   ex:[['まどが あいています。','The window is open.'],['でんきが ついています。','The light is on.'],['コップが こわれています。','The cup is broken.']],
+   chk:{q:'ただしい ぶんは どれですか。｜“The window is open.”',a:'まどが あいています。',w:['まどを あいています。','まどが あけています。']}}
+ ],
+ talk:['へやの なかを みて「〜が ついています・あいています」と いおう。','せんせいの ジェスチャー：「せんせいが まどを あけました」「まどが あきました」。'],
+ res:[tk('in-transitive','Transitive and Intransitive Verbs'),["日本語NET：じどうし・たどうし ペア 46",'https://nihongokyoshi-net.com/2020/03/02/transitive-intransitive-pairs/']],
+ qs:[mc('（　）に はいる ことばは？ でんきを（　）ください。｜“Please turn on the light.”','つけて',['ついて','つきて','つけって']),
+     mc('（　）に はいる ことばは？ じゅぎょうが（　）。｜“Class starts.”','はじまります',['はじめます','はじめさせます','はじまえます']),
+     mc('ただしい ぶんは どれですか。｜“I closed the door.”','ドアを しめました。',['ドアを しまりました。','ドアが しめました。','ドアに しまりました。']),
+     mc('ただしい ぶんは どれですか。｜“The cup broke.”','コップが こわれました。',['コップを こわれました。','コップが こわしました。','コップに こわしました。']),
+     mc('“to drop (something)” は どれですか。｜transitive','おとす',['おちる','おちす','おとる']),
+     mc('ただしい ぶんは どれですか。｜“The window is open.”','まどが あいています。',['まどを あいています。','まどが あけています。','まどを あきます。'])],
+ tr:[['Please close the window.','まどをしめてください'],['The door opened.','ドアがあきました'],['I turned off the TV.','テレビをけしました'],['Class ends at 3.','じゅぎょうはさんじにおわります'],['The light is on.','でんきがついています']]},
+
+{id:'u-want',jt:'したい・さそう',t:'Wants and invitations',g:'〜たいです・〜ませんか・〜ましょう',
+ steps:[
+  {h:'〜たいです',he:'Want to do: ます → たいです',
+   p:[['ます を とって たいです：たべます → たべたいです。','Drop ます, add たいです.'],['たい は い けいようしと おなじ：たべたくない（don’t want to eat）、たべたかった（wanted to eat）。','たい changes like an い-adjective: たべたくない, たべたかった.'],['ものが ほしい ときは ほしいです：くるまが ほしいです。','For things: ~が ほしいです (I want a car).']],
+   ex:[['にほんに いきたいです。','I want to go to Japan.'],['なにも たべたくないです。',"I don't want to eat anything."]],
+   chk:{q:'ただしいのは どれですか。｜“I want to drink water.”',a:'みずを のみたいです。',w:['みずを のむたいです。','みずを のみほしいです。']}},
+  {h:'さそう：〜ませんか・〜ましょう',he:'Inviting',
+   tbl:{h:['かたち','いみ','れい'],r:[['〜ませんか','Would you like to…? (polite)','いっしょに えいがを みませんか。'],['〜ましょう','Let\'s…','いっしょに たべましょう。'],['〜ましょうか','Shall we / Shall I…?','いきましょうか。'],['〜よう (カジュアル)','Let\'s (casual)','たべよう！ いこう！']]}},
+  {h:'こたえかた',he:'Saying yes or no politely',
+   ex:[['いいですね。いきましょう。',"Sounds good. Let's go."],['すみません、その ひは ちょっと…','Sorry, that day is a bit… (a soft no)']],
+   p:[['にほんごでは はっきり「いいえ」と いわない ことが おおいです。「ちょっと…」で とめます。','Japanese avoids a flat "no". Trail off with ちょっと…'],],
+   chk:{q:'ていねいに ことわる ときは？｜A polite no',a:'すみません、ちょっと…',w:['いやです。','いきません！']}}
+ ],
+ talk:['いっしょに とうきょうの ゆめの いちにちを けいかくしよう。','へんな さそいを ていねいに ことわろう（りゆうも）。'],
+ res:[tk('desire','Desire and Suggestions'),iro(12,'Do you want to go for a drink together?'),iro(18,'I want to go to a hot spring.'),ub('23','第23課 〜たいです'),ub('10oyo','〜ませんか・〜ましょう')],
+ qs:[mc('ただしい ぶんは どれですか。｜“I want to go to Japan.”','にほんに いきたいです。',['にほんに いくたいです。','にほんに いきましょう。','にほんに いきませんか。']),
+     mc('ただしい ぶんは どれですか。｜“Let’s eat together.”','いっしょに たべましょう。',['いっしょに たべたいです。','いっしょに たべません。','いっしょに たべました。']),
+     mc('ただしい ぶんは どれですか。｜“Would you like to watch a movie together?”','いっしょに えいがを みませんか。',['いっしょに えいがを みません。','いっしょに えいがを みたいですか。','いっしょに えいがを みましたか。']),
+     ty('（　）に はいる ことばは？ すしを たべ（　）です。｜“I want to eat sushi.”',['たい']),
+     mc('ていねいに ことわる ときは どれですか。｜The most polite way to say no','すみません、その ひは ちょっと…',['いやです。','いきません。','だめ！'])],
+ tr:[['I want to go to Japan.','にほんにいきたいです','にほんへいきたいです'],["Let's eat together.",'いっしょにたべましょう'],['Would you like to watch a movie together?','いっしょにえいがをみませんか'],['I want to eat sushi.','すしをたべたいです','すしがたべたいです'],['Shall we go?','いきましょうか']]},
+
+{id:'u-link',jt:'つなげる：から・けど・ね・よ',t:'Linking sentences, plus ね and よ',g:'〜から・〜が／けど・そして・でも・だから・ね・よ',
+ steps:[
+  {h:'から ＝ だから',he:'から = because / so',
+   p:[['りゆう ＋ から ＋ けっか。えいごとは じゅんばんが ぎゃくです。','Reason + から + result. Often the reverse of English "because".']],
+   ex:[['つかれたから、ねます。',"I'm tired, so I'll sleep."],['さむいから、まどを しめてください。',"It's cold, so please close the window."]]},
+  {h:'が・けど ＝ でも',he:'が / けど = but',
+   tbl:{h:['かたち','いつ','れい'],r:[['〜が、〜','ていねい・かく とき','たかいですが、おいしいです。'],['〜けど、〜','カジュアル・はなす とき','たかいけど、おいしい。'],['でも、〜','ぶんの はじめ','たかいです。でも、おいしいです。']]},
+   chk:{q:'（　）に はいる ことばは？ すしは すきです（　）、なっとうは すきじゃないです。｜“…but I don’t like natto.”',a:'が',w:['から','と']}},
+  {h:'つなぎ ことば',he:'Linking words for longer talk',
+   tbl:{h:['ことば','いみ'],r:[['そして','and / and then'],['それから','after that'],['でも','but'],['だから','so / therefore'],['それに','besides'],['たとえば','for example']]},
+   ex:[['あさ おきました。それから、あさごはんを たべました。','I got up. After that, I ate breakfast.']]},
+  {h:'ね と よ',he:'Sentence endings: ね (right?) and よ (you know)',
+   tbl:{h:['','いみ','れい'],r:[['〜ね','checking or agreeing: right? isn\'t it?','いい てんきですね。'],['〜よ','telling something new: you know','この ラーメン、おいしいですよ。'],['〜よね','I think so, right?','あした テストですよね。']]},
+   p:[['ね ＝ あいても しっている こと、または「そうですね」と いってほしい とき。よ ＝ あいてが しらない ことを おしえる とき。','ね = the listener already knows, or you want them to agree. よ = you are telling them something new.']],
+   chk:{q:'ただしいのは どれですか。｜Telling a friend something new: “This is tasty, you know!”',a:'これ、おいしいですよ。',w:['これ、おいしいですね。','これ、おいしいですか。']}}
+ ],
+ talk:['にほんごを べんきょうする りゆうを 3つ、「から」で はなそう。','ストーリーチェーン：「そして・でも・だから」で はなしを つなげよう。'],
+ res:[tk('compound','Compound Sentences'),ub('17','第17課 でも・それに・から'),ub('36','第36課 〜てから')],
+ qs:[mc('ただしい ぶんは どれですか。｜“I’m tired, so I’ll sleep.”','つかれたから、ねます。',['ねるから、つかれました。','つかれたけど、ねます。','つかれて、ねません。']),
+     ty('（　）に はいる ことばは？ さむい（　）、まどを しめてください。｜“It’s cold, so please close the window.”',['から','ので']),
+     mc('ただしい ぶんは どれですか。｜“I like sushi, but I don’t like natto.”','すしは すきですが、なっとうは すきじゃないです。',['すしは すきですから、なっとうは すきじゃないです。','すしは すきで、なっとうは すきです。','すしは すきじゃないですが、なっとうも すきじゃないです。']),
+     mc('（　）に はいる ことばは？ たかい（　）おいしい。｜“It’s expensive but tasty.” (casual)','けど',['から','て','を']),
+     mc('（　）に はいる ことばは？ あめです。（　）、かさを もっていきます。｜“It’s raining. So I’ll take an umbrella.”','だから',['でも','それに','たとえば']),
+     mc('（　）に はいる ことばは？ A：きょうは さむいです（　）。B：そうですね。｜“It’s cold today, isn’t it?”','ね',['よ','か','を'])],
+ tr:[["I'm tired, so I'll sleep.",'つかれたからねます','つかれましたからねます','つかれたのでねます'],['I get up, take a shower, and go to school.','おきてシャワーをあびてがっこうにいきます'],["I like sushi, but I don't like natto.",'すしはすきですがなっとうはすきじゃないです','すしはすきだけどなっとうはすきじゃないです','すしはすきですけどなっとうはすきじゃないです'],["It's expensive but delicious.",'たかいですがおいしいです','たかいけどおいしいです','たかいけどおいしい']]}
+];
+UNITS.forEach((u,i)=>u.n=String(i+1));
+const CHECK={id:'u-check',n:String(UNITS.length+1),jt:'まとめ チェック',t:'Phase 1 checkpoint',g:'ぜんぶの ユニット',
+ steps:[{h:'ふりかえり',he:'Review',p:[['ぜんぶの ユニットから 12もん。80%いじょうで つぎの フェーズへ。','12 random questions from every unit. Aim for 80% before moving on.'],['じゅぎょうでは 10ぷんの かいわテストと 2ふんの スキットも します。','In class you will also do a 10-minute conversation test and a 2-minute skit.']]}],
+ talk:['10ぷん じゆうに はなそう：じぶん、まいにち、しゅうまつ、よてい。','2ふんの スキット（ぶんぽうを 5つ いじょう）。'],
+ res:[["いろどり 入門：Can-do チェック",IRO]],qs:null,tr:null};
+
+
+const KJ=Object.entries({'日本人':'にほんじん','日本語':'にほんご','日本':'にほん','私':'わたし','田中':'たなか','学生':'がくせい','先生':'せんせい','名前':'なまえ','東京':'とうきょう','大阪':'おおさか','何時':'なんじ','何です':'なんです','何':'なに','誰':'だれ','人':'ひと','本':'ほん','毎朝':'まいあさ','毎日':'まいにち','七時半':'しちじはん','7時半':'しちじはん','七時':'しちじ','7時':'しちじ','九時':'くじ','9時':'くじ','五時':'ごじ','5時':'ごじ','三時':'さんじ','3時':'さんじ','時':'じ','半':'はん','朝ご飯':'あさごはん','朝ごはん':'あさごはん','ご飯':'ごはん','朝':'あさ','家':'うち','学校':'がっこう','図書館':'としょかん','勉強':'べんきょう','昨日':'きのう','今日':'きょう','今':'いま','映画':'えいが','宿題':'しゅくだい','日曜日':'にちようび','月曜日':'げつようび','先週末':'せんしゅうまつ','週末':'しゅうまつ','休み':'やすみ','難':'むずか','静':'しず','町':'まち','面白':'おもしろ','部屋':'へや','窓':'まど','開':'あ','閉':'し','消':'け','待':'ま','少':'すこ','一度':'いちど','言':'い','水':'みず','書':'か','買':'か','読':'よ','話':'はな','帰':'かえ','兄':'あに','住':'す','雨':'あめ','結婚':'けっこん','一緒':'いっしょ','食':'た','飲':'の','見':'み','行':'い','起':'お','終':'お','始':'はじ','寿司':'すし','好':'す','疲':'つか','浴':'あ','高':'たか','安':'やす','大き':'おおき','小さ':'ちいさ','一番':'いちばん','夏':'なつ','冬':'ふゆ','暑':'あつ','寒':'さむ','肉':'にく','魚':'さかな','卵':'たまご','駅':'えき','友達':'ともだち','働':'はたら','授業':'じゅぎょう','電気':'でんき','分か':'わか','忘':'わす','誕生日':'たんじょうび','三百円':'さんびゃくえん','300円':'さんびゃくえん','円':'えん','下さい':'ください'}).sort((a,b)=>b[0].length-a[0].length);
+const EQ=[['くありませんでした','くなかったです'],['ではありませんでした','じゃなかったです'],['じゃありませんでした','じゃなかったです'],['くありません','くないです'],['ではありません','じゃないです'],['じゃありません','じゃないです'],['ではないです','じゃないです']];
+function jn(s){s=String(s).normalize('NFKC').replace(/[\s。、.,!?！？「」・〜~]/g,'');for(const[k,v]of KJ)s=s.split(k).join(v);s=s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));for(const[k,v]of EQ)s=s.split(k).join(v);return s.replace(/^わたしは/,'')}
+const RK={a:'あ',i:'い',u:'う',e:'え',o:'お',ka:'か',ki:'き',ku:'く',ke:'け',ko:'こ',ga:'が',gi:'ぎ',gu:'ぐ',ge:'げ',go:'ご',sa:'さ',si:'し',shi:'し',su:'す',se:'せ',so:'そ',za:'ざ',zi:'じ',ji:'じ',zu:'ず',ze:'ぜ',zo:'ぞ',ta:'た',ti:'ち',chi:'ち',tu:'つ',tsu:'つ',te:'て',to:'と',da:'だ',di:'ぢ',du:'づ',de:'で',do:'ど',na:'な',ni:'に',nu:'ぬ',ne:'ね',no:'の',ha:'は',hi:'ひ',hu:'ふ',fu:'ふ',he:'へ',ho:'ほ',ba:'ば',bi:'び',bu:'ぶ',be:'べ',bo:'ぼ',pa:'ぱ',pi:'ぴ',pu:'ぷ',pe:'ぺ',po:'ぽ',ma:'ま',mi:'み',mu:'む',me:'め',mo:'も',ya:'や',yu:'ゆ',yo:'よ',ra:'ら',ri:'り',ru:'る',re:'れ',ro:'ろ',wa:'わ',wo:'を',kya:'きゃ',kyu:'きゅ',kyo:'きょ',gya:'ぎゃ',gyu:'ぎゅ',gyo:'ぎょ',sha:'しゃ',shu:'しゅ',sho:'しょ',sya:'しゃ',syu:'しゅ',syo:'しょ',ja:'じゃ',ju:'じゅ',jo:'じょ',jya:'じゃ',jyu:'じゅ',jyo:'じょ',cha:'ちゃ',chu:'ちゅ',cho:'ちょ',tya:'ちゃ',tyu:'ちゅ',tyo:'ちょ',nya:'にゃ',nyu:'にゅ',nyo:'にょ',hya:'ひゃ',hyu:'ひゅ',hyo:'ひょ',bya:'びゃ',byu:'びゅ',byo:'びょ',pya:'ぴゃ',pyu:'ぴゅ',pyo:'ぴょ',mya:'みゃ',myu:'みゅ',myo:'みょ',rya:'りゃ',ryu:'りゅ',ryo:'りょ',fa:'ふぁ',fi:'ふぃ',fe:'ふぇ',fo:'ふぉ','-':'ー'};
+function r2k(s){s=String(s).normalize('NFKC').toLowerCase().replace(/[āâ]/g,'aa').replace(/[īî]/g,'ii').replace(/[ūû]/g,'uu').replace(/[ēê]/g,'ee').replace(/[ōô]/g,'ou');if(!/[a-z]/.test(s))return s;s=s.replace(/(^|\s)wa(?=\s|$)/g,"$1ha");let o='',i=0;
+  while(i<s.length){const c=s[i];if(!/[a-z\-]/.test(c)){o+=c;i++;continue}
+    if(c==='n'){const nx=s[i+1];if(nx==="'"||nx==='n'&&!/[aiueoy]/.test(s[i+2]||'')){o+='ん';i+=2;continue}if(!nx||!/[aiueoy]/.test(nx)){o+='ん';i++;continue}}
+    if(c===s[i+1]&&/[bcdfghjkmprstwz]/.test(c)){o+='っ';i++;continue}
+    if(c==='t'&&s[i+1]==='c'){o+='っ';i++;continue}
+    let hit=0;for(const L of[3,2,1]){const k=s.substr(i,L);if(RK[k]){o+=RK[k];i+=L;hit=1;break}}if(!hit){o+=c;i++}}
+  return o}
+const isRo=s=>/[a-z]/i.test(String(s));
+const loose=s=>String(s).replace(/は/g,'わ').replace(/を/g,'お').replace(/へ/g,'え');
+const romaOk=(given,ans,f)=>{if(!isRo(given))return false;const g=loose(f(r2k(given)));return !!g&&ans.some(a=>loose(f(a))===g)};
+const trMatch=(given,ans)=>{const g=jn(given);return (!!g&&ans.some(a=>jn(a)===g))||romaOk(given,ans,jn)};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFKC').replace(/[\s。、.,!?！？「」・]/g,'').toLowerCase();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const slug=s=>norm(s).replace(/[^a-z0-9぀-ヿ一-鿿]/g,'').slice(0,40)||'student';
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const en=t=>`<span class="en-h">${esc(t)}</span>`;
+const QEN=[
+ [/^（　）に はいる ことばは？\s*/,'Fill in the blank: '],
+ [/^ただしい ぶんは どれですか。/,'Which sentence is correct?'],
+ [/^ただしい しつもんは どれですか。/,'Which question is correct?'],
+ [/^ただしいのは どれですか。/,'Which one is correct?'],
+ [/^(「[^」]*」(?:\s*\([^)]*\))?)\s*の ます けいは？/,'What is the ます form of $1?'],
+ [/^(「[^」]*」)の て形は？/,'What is the て-form of $1?'],
+ [/^(「[^」]*」)の ない けいは？/,'What is the ない form of $1?'],
+ [/^(「[^」]*」)の た けいは？/,'What is the た form of $1?'],
+ [/^(「[^」]*」)の はんたいは？/,'What is the opposite of $1?'],
+ [/^(「[^」]*」)を かこの ひていに してください。/,'Change $1 to past negative.'],
+ [/^(「[^」]*」)を かこに してください。/,'Change $1 to the past.'],
+ [/^(「[^」]*」)を ひていに してください。/,'Make $1 negative.'],
+ [/^(「[^」]*」)を カジュアルに いうと？/,'Say $1 casually.'],
+ [/^こたえて ください：/,'Answer the question: '],
+ [/^う どうしは どれですか。/,'Which one is an う-verb?'],
+ [/^ていねいに ことわる ときは(?:どれですか。|？)/,'Which is a polite way to say no?'],
+ [/^ていねいに いうと？/,'Which is the polite way to say it?'],
+ [/^にほんごで なんと いいますか。/,'How do you say this in Japanese?'],
+ [/^(.+?)\s*は にほんごで なんと いいますか。/,'How do you say $1 in Japanese?'],
+ [/^(.+?)\s*は なんと よみますか。/,'How do you read $1?'],
+ [/^(.+?)\s*は どれですか。/,'Which one means $1?'],
+ [/^(.+?)\s*は？$/,'How do you say $1?']];
+const qen=s=>{for(const[r,t]of QEN)if(r.test(s))return s.replace(r,t);return s};
+const qparts=q=>{const[a,b]=String(q).split('｜');return[qen(a),b]};
+const qtxt=q=>qparts(q).join(' — ');
+
+let db=null,dbState='loading',results=[],tests=[];
+let S={view:'lessons',lid:null,step:0,chk:{},quiz:null};
+const nameEl=$('#sname');
+nameEl.value=store.get('jp-name')||'';
+nameEl.addEventListener('input',()=>{store.set('jp-name',nameEl.value.trim());drawPath();if(S.view==='lessons')render()});
+const myName=()=>nameEl.value.trim()||'Student';
+
+const ALL=()=>[...UNITS,CHECK];
+function parseTest(txt){return String(txt||'').split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(p=>p[0]&&p[1]).map(p=>p.length>2?mc(p[0],p[1],p.slice(2).filter(Boolean)):ty(p[0],p[1].split('/').map(x=>x.trim()).filter(Boolean)))}
+const customs=()=>tests.map(t=>({id:'t-'+t.id,n:'★',jt:t.title,t:'From your teacher',g:'せんせいの テスト',steps:[],talk:[],res:[],qs:parseTest(t.lines),tr:null,custom:true}));
+const findQ=id=>[...ALL(),...customs()].find(l=>l.id===id);
+const hasTr=u=>!!u.tr||u.id==='u-check';
+const PLACE_ID='placement';
+function myResult(qid){const me=slug(myName());return results.find(r=>r.sid===me&&r.quizId===qid)}
+
+function drawPath(){
+  $('#path').innerHTML=ALL().map(l=>{const r=myResult(l.id);const cls=r?(r.best>=0.8?'done':'part'):'';
+    return `<a class="stamp ${cls}" href="#lessons" data-open="${l.id}"><b>${esc(l.n)}</b><span>${esc(l.jt)}</span></a>`}).join('');
+}
+function render(){
+  for(const id of['lessons','teacher'])$('#nav-'+id).classList.toggle('on',S.view===id||(id==='lessons'&&S.view!=='teacher'));
+  const app=$('#app');
+  if(S.view==='teacher')return app.innerHTML=teacherView(),bindTeacher();
+  if(S.view==='lesson')return app.innerHTML=lessonView(findQ(S.lid)||UNITS[0]);
+  if(S.view==='quiz')return app.innerHTML=quizView(),focusTyped();
+  if(S.view==='done')return app.innerHTML=doneView();
+  app.innerHTML=homeView();
+}
+function saveNote(){
+  if(!myName())return `<p class="note">うえに なまえを いれてください。せんせいが スコアを みることが できます。${en('Type your name at the top so your teacher can see your scores.')}</p>`;
+  if(dbState==='off')return `<p class="note">いま スコアを ほぞんできません。れんしゅうは できます。${en("Scores can't be saved right now (sign in to Claude). You can still practise.")}</p>`;
+  return '';
+}
+function scoreTxt(id){const r=myResult(id);return r?`さいこう ${Math.round(r.best*100)}% ・ ${r.attempts.length}かい`:'まだ していません'}
+function card(l){return `<div class="card"><h3>${esc(l.n)} · ${esc(l.jt)}</h3>${en(l.t)}<div class="g">${esc(l.g)}</div><div class="row"><span class="score">${esc(scoreTxt(l.id))}</span><button data-open="${esc(l.id)}">${l.custom?'はじめる':'ひらく'}</button></div></div>`}
+
+function homeView(){
+  const pr=myResult(PLACE_ID);
+  const place=`<div class="place"><h2>レベルチェック</h2>${en('Placement test: 2 questions on each grammar point. It shows what you already know and where to start.')}<p>${UNITS.length*2}もん ・ 10ぷんぐらい。わからない ときは「まだ ならっていない」を えらんで ください。</p><div class="next" style="margin:0"><button class="main" data-place="1">${pr?'もういちど する':'はじめる'}</button>${pr?`<span class="score" style="align-self:center">まえの けっか：${Math.round(pr.last*100)}%</span>`:''}</div></div>`;
+  const t=tests.length?`<section><h2>せんせいからの テスト</h2><div class="cards">${customs().map(card).join('')}</div></section>`:'';
+  return `${saveNote()}${place}${t}<section><h2>ぶんぽうの レッスン</h2><p>ぶんぽうの じゅんばんで すすみます。それぞれの レッスンは「せつめい → ちょっと チェック → れんしゅう」です。${en('Lessons follow grammar order. Each one goes: explanation → quick checks → practice.')}</p><div class="cards">${ALL().map(card).join('')}</div></section>
+  <section><h2>まなびかた</h2><p>この じゅんばんで べんきょうします。ステップ①は もう できています。${en('Five steps in order. Step 1 is done; this site covers steps 2 to 5.')}</p>
+  <div class="steps">${[['ステップ①','文字と発音','ひらがな、カタカナ、すこしずつ かんじ。'],['ステップ②','文法','じょし、ことばの じゅんばん、かんたんな ぶん。ユニット1〜4'],['ステップ③','数字・時間・曜日','じかん、ようび、ひづけ。ユニット5'],['ステップ④','形容詞','ようすや きもち、くらべる。ユニット6〜7'],['ステップ⑤','動詞の活用','ます・ない・た・て。ユニット8〜15']].map(s=>`<div><b>${s[0]}</b><h3>${s[1]}</h3><p class="note">${s[2]}</p></div>`).join('')}</div></section>`;
+}
+
+const tbl=t=>`<div class="scroll"><table class="gt"><thead><tr>${t.h.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map((c,i)=>`<td${i===0?' class="k"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function chkView(u,si,c){
+  const key=u.id+':'+si,picked=S.chk[key],opts=[c.a,...c.w].sort((x,y)=>x.localeCompare(y,'ja')),[qa,qb]=qparts(c.q);
+  return `<div class="chk"><b>ちょっと チェック</b>${en('Quick check')}<p class="q" style="font-size:20px;margin:10px 0 4px">${esc(qa)}</p>${qb?`<p class="note" style="margin:0 0 12px">${esc(qb)}</p>`:''}<div class="opts">${opts.map(o=>{let cl='';if(picked!==undefined){if(o===c.a)cl='right';else if(o===picked)cl='wrong'}return `<button data-chk="${esc(key)}" data-v="${esc(o)}" ${picked!==undefined?'disabled':''} class="${cl}">${esc(o)}</button>`}).join('')}</div>${picked===undefined?'':picked===c.a?'<div class="fb good">せいかい！</div>':`<div class="fb bad"><b>ざんねん！</b> こたえ：<strong>${esc(c.a)}</strong> <button data-rechk="${esc(key)}" style="min-height:36px;margin-left:8px">もういちど</button></div>`}</div>`;
+}
+function stepView(u,si){
+  const s=u.steps[si];
+  return `<div class="read"><h2>${esc(s.h)}</h2>${en(s.he)}
+   ${(s.p||[]).map(x=>`<p>${esc(x[0])}${x[1]?en(x[1]):''}</p>`).join('')}
+   ${s.tbl?tbl(s.tbl):''}
+   ${s.ex?`<h3 style="margin-top:18px">れいぶん</h3><div class="ex">${s.ex.map(e=>`<div><span class="jp">${esc(e[0])}</span><span class="en">${esc(e[1])}</span></div>`).join('')}</div>`:''}
+   ${s.tip?`<div class="tip"><b>ポイント</b> ${esc(s.tip[0])}${en(s.tip[1])}</div>`:''}
+   ${s.chk?chkView(u,si,s.chk):''}</div>`;
+}
+function practiceView(u){
+  return `<div class="read"><h2>れんしゅう</h2>${en('Practice')}<p>レッスンが おわりました！ つぎは クイズと ほんやく です。${en('Lesson done. Now try the quiz and the translation drill.')}</p>
+   ${saveNote()}<div class="next"><button class="main" data-start="${esc(u.id)}">クイズ</button>${hasTr(u)?`<button class="main" data-trans="${esc(u.id)}">ほんやく</button>`:''}</div>
+   <p class="note">クイズ：${esc(scoreTxt(u.id))}${hasTr(u)?' ・ ほんやく：'+esc(scoreTxt('tr-'+u.id)):''}</p>
+   ${hasTr(u)?`<p class="note">ほんやく：えいごの ぶんを にほんごで かきます。こたえは ほぞんして、じゅぎょうで いっしょに みます。${en('Translate: type the English phrase in Japanese. Answers are saved for class.')}</p>`:''}
+   ${u.talk.length?`<div class="box" style="margin-top:22px"><h3>じゅぎょうで はなそう</h3>${en('Speaking practice in class')}<ul>${u.talk.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
+   ${u.res.length?`<div class="box" style="margin-top:16px"><h3>もっと べんきょうする</h3>${en('Study more')}<ul>${[...u.res,...MORE].map(r=>`<li><a href="${esc(r[1])}">${esc(r[0])}</a></li>`).join('')}</ul></div>`:''}</div>`;
+}
+function lessonView(u){
+  if(u.custom)return practiceView(u);
+  const n=u.steps.length,si=Math.min(S.step|0,n);
+  const nav=`<div class="stepnav">${u.steps.map((s,i)=>`<button data-step="${i}" class="${i===si?'on':''}">${i+1}. ${esc(s.h)}</button>`).join('')}<button data-step="${n}" class="${si===n?'on':''}">れんしゅう</button></div>`;
+  const body=si<n?stepView(u,si):practiceView(u);
+  const pn=`<div class="next" style="margin-top:28px">${si>0?`<button data-step="${si-1}">← まえへ</button>`:''}${si<n?`<button class="main" data-step="${si+1}">${si+1<n?'つぎへ →':'れんしゅうへ →'}</button>`:''}</div>`;
+  return `<button class="back" data-go="lessons">← レッスン いちらん</button><h2>${esc(u.n)} · ${esc(u.jt)}</h2>${en(u.t)}<div class="card g" style="border:0;padding:0;margin:8px 0 18px">${esc(u.g)}</div>${nav}${body}${pn}`;
+}
+
+function go(view,extra){S={view,lid:null,step:0,chk:S.chk||{},quiz:null,...extra};render();window.scrollTo(0,$('#app').offsetTop-10)}
+function itemsFrom(pool){return pool.map(q=>q.t?{q:q.q,t:q.t,h:q.h||''}:{q:q.q,a:q.a,opts:shuffle([q.a,...q.w]),h:q.h||''})}
+function startQuiz(id){
+  const u=findQ(id);const pool=id==='u-check'?shuffle(UNITS.flatMap(x=>x.qs)).slice(0,12):shuffle(u.qs);
+  go('quiz',{lid:id,quiz:{items:itemsFrom(pool),i:0,picks:[],answered:null}});
+}
+function startTrans(id){
+  const u=findQ(id);const pool=id==='u-check'?shuffle(UNITS.flatMap(x=>x.tr||[])).slice(0,10):shuffle(u.tr);
+  go('quiz',{lid:id,quiz:{mode:'tr',items:pool.map(([e,...a])=>({q:'にほんごで なんと いいますか。｜“'+e+'”',t:a,tr:1,h:''})),i:0,picks:[],answered:null}});
+}
+function startPlace(){
+  const items=UNITS.flatMap(u=>u.qs.slice(0,2).map(q=>({...itemsFrom([q])[0],unit:u.id})));
+  items.forEach(it=>{if(it.opts)it.opts.push('まだ ならっていない')});
+  go('quiz',{lid:PLACE_ID,quiz:{mode:'place',items,i:0,picks:[],answered:null}});
+}
+function quizView(){
+  const z=S.quiz,it=z.items[z.i],ans=z.answered,[qa,qb]=qparts(it.q),pl=z.mode==='place';
+  const l=pl?null:findQ(S.lid);
+  const head=`<div class="quiz"><button class="back" data-go="${pl?'lessons':'lesson'}">← ${pl?'ホーム':esc(l.jt)}</button>${z.i>0?`<button class="back" id="prevq" style="margin-left:8px">← まえの もんだい</button>`:''}<div class="note">${pl?'レベルチェック':z.mode==='tr'?'ほんやく':'クイズ'} ・ ${z.i+1} / ${z.items.length}</div><div class="bar"><i style="width:${(z.i/z.items.length)*100}%"></i></div><p class="q">${esc(qa)}</p>${qb?`<p class="q2">${esc(qb)}</p>`:''}`;
+  let body;
+  if(it.opts){body=`<div class="opts">${it.opts.map((o,k)=>{let c='';if(ans&&!pl){if(o===it.a)c='right';else if(o===ans.given)c='wrong'}return `<button data-pick="${k}" ${ans?'disabled':''} class="${c}">${esc(o)}</button>`}).join('')}</div>`}
+  else body=`<form class="typed" id="tform"><input id="tin" autocomplete="off" lang="ja" placeholder="${it.tr?'にほんごで かいてください（ひらがなで OK）':'こたえを かいてください'}" ${ans?'disabled value="'+esc(ans.given)+'"':''}><button class="main" ${ans?'disabled':''}>チェック</button>${(it.tr||pl)&&!ans?`<button type="button" data-skip="1">${pl?'まだ ならっていない':'まだ わかりません'}</button>`:''}</form>`;
+  let fb='';const last=z.i+1>=z.items.length;
+  if(ans&&pl){fb=`<div class="next"><button class="main" id="nextq">${last?'けっかを みる':'つぎへ'}</button></div>`}
+  else if(ans&&it.tr){fb=ans.ok?`<div class="fb good">せいかい！ ${esc(it.t[0])}</div>`:`<div class="fb bad"><b>${ans.given?'モデルの こたえと ちがいます。':'だいじょうぶ！ こたえは これです。'}</b> モデル：<strong>${esc(it.t[0])}</strong>${it.t.length>1?'<br><span class="note">これも OK：'+it.t.slice(1).map(esc).join(' ・ ')+'</span>':''}${ans.given?'<br>あなたの こたえも ただしいかも しれません。じゅぎょうで いっしょに みましょう。':''}${/[a-z]/i.test(ans.given)?'<br><span class="note">にほんごの キーボードで ひらがなを つかってください。'+en('Tip: switch on a Japanese keyboard.')+'</span>':''}</div>`;
+    fb+=`<div class="next"><button class="main" id="nextq">${last?'けっかを みる':'つぎへ'}</button></div>`}
+  else if(ans){const right=it.opts?it.a:it.t[0];fb=ans.ok?`<div class="fb good">せいかい！${it.h?' '+esc(it.h):''}</div>`:`<div class="fb bad"><b>ざんねん！</b> こたえ：<strong>${esc(right)}</strong>${it.h?' '+esc(it.h):''}</div>`;
+    fb+=`<div class="next"><button class="main" id="nextq">${last?'けっかを みる':'つぎへ'}</button></div>`}
+  return head+body+fb+'</div>';
+}
+function focusTyped(){const i=$('#tin');if(i&&!i.disabled)i.focus();else $('#nextq')?.focus()}
+function answer(given){
+  const z=S.quiz,it=z.items[z.i];
+  const ok=given==='まだ ならっていない'?false:it.opts?given===it.a:it.tr?trMatch(given,it.t):(it.t.some(t=>norm(t)===norm(given))||romaOk(given,it.t,norm));
+  z.answered={given,ok};z.picks.push({q:it.q,given,answer:it.opts?it.a:it.t[0],ok,unit:it.unit});
+  if(z.mode==='place'){snap();if(z.i+1<z.items.length){z.i++;z.answered=null;render()}else finish();return}
+  snap();render();
+}
+function placeSummary(picks){const m={};for(const u of UNITS)m[u.id]=[0,0];for(const p of picks){if(m[p.unit]){m[p.unit][1]++;if(p.ok)m[p.unit][0]++}}return m}
+async function finish(){
+  const z=S.quiz,score=z.picks.filter(p=>p.ok).length,total=z.items.length;
+  S={...S,view:'done',quiz:{...z,score,total,saved:'pending'}};render();
+  let r;
+  if(z.mode==='place')r=await saveResult(PLACE_ID,'Placement test',score,total,z.picks.filter(p=>!p.ok),false,placeSummary(z.picks));
+  else{const tr=z.mode==='tr',l=findQ(S.lid);r=await saveResult(tr?'tr-'+S.lid:S.lid,l.jt+' · '+l.t+(tr?' · translate':''),score,total,tr?z.picks:z.picks.filter(p=>!p.ok),tr)}
+  S.quiz.saved=r;render();drawPath();
+}
+const SV={pending:'ほぞん しています…',ok:'ほぞん しました。せんせいが みることが できます。',noname:'ほぞん できません：うえに なまえを いれてください。',off:'いま ほぞん できません。',err:'ほぞん できませんでした。もういちど してください。'};
+const lvl=(r,t)=>r===t?['k','わかる']:r>0?['s','もうすこし']:['n','まだ'];
+function doneView(){
+  const z=S.quiz,pct=Math.round(z.score/z.total*100),missed=z.picks.filter(p=>!p.ok);
+  if(z.mode==='place'){const m=placeSummary(z.picks);
+    return `<div class="quiz"><h2>レベルチェックの けっか</h2><div class="big">${pct}%</div><p class="note">${esc(SV[z.saved]||'')}</p>
+    <div class="scroll"><table class="gt"><thead><tr><th>ユニット</th><th>せいかい</th><th></th></tr></thead><tbody>${UNITS.map(u=>{const [a,t]=m[u.id],[c,w]=lvl(a,t);return `<tr><td class="k">${esc(u.n)}. ${esc(u.jt)}</td><td>${a}/${t}</td><td><span class="lvl ${c}">${w}</span></td></tr>`}).join('')}</tbody></table></div>
+    <p>「まだ」と「もうすこし」の レッスンから はじめましょう。${en('Start with the units marked まだ or もうすこし. Your teacher sees this too.')}</p><div class="next"><button class="main" data-go="lessons">レッスンへ</button></div></div>`}
+  const l=findQ(S.lid);
+  if(z.mode==='tr'){
+   return `<div class="quiz"><h2>${esc(l.jt)} ・ ほんやく</h2><div class="big">${z.score}/${z.total}</div><p><strong>${z.score}もん モデルと おなじ。</strong> ${missed.length?missed.length+'もん じゅぎょうで みましょう。':'ぜんぶ おなじ！ すごい！'}</p><p class="note">${esc(SV[z.saved]||'')}</p>
+   ${missed.length?`<h3>じゅぎょうで みる もんだい</h3><ul class="missed">${missed.map(m=>`<li>${esc(qtxt(m.q))}<br>あなた：<b>${esc(m.given||'（スキップ）')}</b> ・ モデル：<b>${esc(m.answer)}</b></li>`).join('')}</ul>`:''}
+   <div class="next"><button class="main" data-trans="${esc(S.lid)}">もういちど</button><button data-go="lesson">レッスンに もどる</button></div></div>`}
+  const msg=pct>=80?'ごうかく！ すごい！':pct>=50?'よく がんばりました。まちがえた もんだいを みて、もういちど。':'がんばろう！ レッスンを もういちど よんでから。';
+  return `<div class="quiz"><h2>${esc(l.jt)} ・ クイズ</h2><div class="big">${pct}%</div><p><strong>${z.total}もん中 ${z.score}もん せいかい。</strong> ${msg}</p><p class="note">${esc(SV[z.saved]||'')}</p>
+  ${missed.length?`<h3>ふくしゅう</h3><ul class="missed">${missed.map(m=>`<li>${esc(qtxt(m.q))}<br>あなた：<b>${esc(m.given||'（なし）')}</b> ・ こたえ：<b>${esc(m.answer)}</b></li>`).join('')}</ul>`:''}
+  <div class="next"><button class="main" data-start="${esc(S.lid)}">もういちど</button><button data-go="lesson">レッスンに もどる</button></div></div>`;
+}
+
+async function saveResult(qid,title,score,total,wrong,tr,units){
+  const name=myName();if(!name)return 'noname';if(!db)return 'off';
+  const id=slug(name)+'__'+qid;
+  try{const ref=db.doc('results/'+id);const s=await ref.get();const old=s.exists?s.data():null;
+    const at=Date.now(),pct=score/total;
+    const att={at,score,total,wrong:wrong.map(w=>({q:w.q,given:w.given,answer:w.answer,ok:!!w.ok}))};if(units)att.units=units;
+    const attempts=[...(old?.attempts||[]),att].slice(-10);
+    await ref.set({sid:slug(name),name,quizId:qid,quizTitle:title,tr:!!tr,best:Math.max(pct,old?.best||0),last:pct,at,attempts});
+    return 'ok'}catch(e){return 'err'}
+}
+
+function fmt(ts){const d=new Date(ts);return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'})}
+function teacherView(){
+  if(dbState==='loading')return '<h2>Teacher</h2><p>Loading results…</p>';
+  if(dbState==='off')return "<h2>Teacher</h2><p class=\"err\">Results can't load here. Open this page on claude.ai while signed in.</p>";
+  const pls=results.filter(r=>r.quizId===PLACE_ID).sort((a,b)=>b.at-a.at);
+  const plv=pls.length?pls.map(r=>{const m=r.attempts?.at(-1)?.units||{};const todo=UNITS.filter(u=>{const v=m[u.id];return v&&v[0]<v[1]});
+    return `<div class="box" style="margin-bottom:16px"><h3>${esc(r.name)} · ${Math.round(r.last*100)}% · ${esc(fmt(r.at))}</h3><p><strong>Cover first:</strong> ${todo.length?todo.map(u=>esc(u.n+'. '+u.t)).join(' → '):'Nothing: every unit answered correctly.'}</p>
+    <div class="scroll"><table class="gt"><thead><tr><th>Unit</th><th>Score</th><th>Level</th></tr></thead><tbody>${UNITS.map(u=>{const v=m[u.id]||[0,0];const [c,w]=lvl(v[0],v[1]);const wE={'わかる':'Knows it','もうすこし':'Shaky','まだ':'Not yet'}[w];return `<tr><td class="k">${esc(u.n)}. ${esc(u.t)}</td><td>${v[0]}/${v[1]}</td><td><span class="lvl ${c}">${wE}</span></td></tr>`}).join('')}</tbody></table></div></div>`}).join(''):'<p class="note">No placement test yet. Ask your student to press レベルチェック on the home page.</p>';
+  const rows=results.filter(r=>r.quizId!==PLACE_ID).sort((a,b)=>b.at-a.at);
+  const tblh=rows.length?`<table class="stack"><thead><tr><th>Student</th><th>Quiz</th><th>Best</th><th>Last</th><th>Tries</th><th>When</th><th>Mistakes / answers</th></tr></thead><tbody>${rows.map(r=>{const la=r.attempts?.at(-1);const w=la?.wrong||[];const nd=w.filter(x=>!x.ok).length;
+    const det=r.tr?`<details ${nd?'open':''}><summary>${nd} to discuss · ${w.length} answers</summary><ul>${w.map(x=>`<li>${esc(qparts(x.q)[1]||x.q)}<br>${x.ok?'✓':'✗'} wrote <b>${esc(x.given||'(skipped)')}</b>${x.ok?'':`, model <b>${esc(x.answer)}</b>`}</li>`).join('')}</ul></details>`
+      :(w.length?`<details><summary>${w.length} wrong</summary><ul>${w.map(x=>`<li>${esc(qtxt(x.q))}: said <b>${esc(x.given||'(blank)')}</b>, answer <b>${esc(x.answer)}</b></li>`).join('')}</ul></details>`:'None');
+    return `<tr><td>${esc(r.name)}</td><td>${esc(r.quizTitle)}</td><td>${Math.round(r.best*100)}%</td><td>${Math.round(r.last*100)}%</td><td>${r.attempts?.length||0}</td><td>${esc(fmt(r.at))}</td><td>${det}</td></tr>`}).join('')}</tbody></table>`:'<p>No lesson scores yet.</p>';
+  const tl=tests.length?`<ul>${tests.map(t=>`<li><strong>${esc(t.title)}</strong> · ${parseTest(t.lines).length} questions <button data-del="${esc(t.id)}">Delete</button></li>`).join('')}</ul>`:'<p class="note">No custom tests yet.</p>';
+  return `<section><h2>Placement test</h2><p class="note">2 questions per grammar unit. "Cover first" lists the units he missed, in lesson order.</p>${plv}</section>
+  <section><h2>Lesson results</h2><p class="note">Every quiz and translation drill he finishes. Translation rows list every phrase he typed; go over the ✗ ones in class.</p>${tblh}</section>
+  <section><h2>Write a test</h2><p>One question per line. Multiple choice: <code>question | right answer | wrong | wrong | wrong</code>. Typed answer: <code>question | answer</code> (separate accepted answers with /).</p>
+  <form class="tform" id="newtest"><input id="ttitle" placeholder="Test title, e.g. Week 3 quick check" required>
+  <textarea id="tlines" placeholder="“I ate sushi.” | すしをたべました。 | すしをたべます。 | すしがたべました。&#10;パン___たべます。 | を"></textarea>
+  <div class="next"><button class="main">Publish test</button><span id="tmsg" class="note" style="align-self:center"></span></div></form>
+  <h3 style="margin-top:24px">Your tests</h3>${tl}</section>`;
+}
+function bindTeacher(){
+  const f=$('#newtest');if(!f)return;
+  f.addEventListener('submit',async e=>{e.preventDefault();const title=$('#ttitle').value.trim(),lines=$('#tlines').value;
+    if(!parseTest(lines).length)return $('#tmsg').textContent='Add at least one line with a question and an answer.';
+    if(!db)return $('#tmsg').textContent='Saving is unavailable right now.';
+    try{await db.doc('tests/t'+Date.now()).set({title,lines,created:Date.now()});f.reset();$('#tmsg').textContent='Published. It now shows on the home page.'}catch(err){$('#tmsg').textContent='Could not publish. Only the page owner can add tests.'}});
+}
+
+function snap(){window.claude?.hot?.snapshot?.(()=>S)}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-open],[data-start],[data-trans],[data-place],[data-skip],[data-go],[data-pick],[data-step],[data-chk],[data-rechk],#nextq,#prevq,[data-del]');if(!t)return;
+  const d=t.dataset;
+  if(d.open){e.preventDefault();if(location.hash==='#teacher')history.replaceState(null,'','#lessons');go('lesson',{lid:d.open})}
+  else if(d.start)startQuiz(d.start);
+  else if(d.trans)startTrans(d.trans);
+  else if(d.place)startPlace();
+  else if(d.skip)answer(S.quiz.mode==='place'?'まだ ならっていない':'');
+  else if(d.go==='lessons')go('lessons');
+  else if(d.go==='lesson')go('lesson',{lid:S.lid,step:(findQ(S.lid)?.steps.length)||0});
+  else if(d.step!==undefined){S.step=+d.step;render();window.scrollTo(0,$('#app').offsetTop-10)}
+  else if(d.chk){S.chk[d.chk]=d.v;render()}
+  else if(d.rechk){delete S.chk[d.rechk];render()}
+  else if(d.pick!==undefined){const it=S.quiz.items[S.quiz.i];answer(it.opts[+d.pick])}
+  else if(t.id==='prevq'){const z=S.quiz;if(z.i>0){z.i--;z.picks=z.picks.slice(0,z.i);z.answered=null;snap();render()}}
+  else if(t.id==='nextq'){const z=S.quiz;if(z.i+1<z.items.length){z.i++;z.answered=null;render()}else finish()}
+  else if(d.del){if(db)db.doc('tests/'+d.del).delete().catch(()=>{})}
+  snap();
+});
+document.addEventListener('submit',e=>{if(e.target.id==='tform'){e.preventDefault();answer($('#tin').value)}});
+function route(){const h=location.hash.slice(1);if(h==='teacher')go('teacher');else if(S.view==='teacher')go('lessons');else render()}
+addEventListener('hashchange',route);
+function start(saved){
+  if(saved&&saved.view&&saved.chk)S=saved;
+  if(location.hash==='#teacher')S={...S,view:'teacher'};
+  drawPath();render();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+(async()=>{
+  const timer=setTimeout(()=>{if(dbState==='loading'){dbState='off';render()}},10000);
+  try{db=await window.claude?.use?.('db')}catch(e){db=null}
+  if(!db){clearTimeout(timer);dbState='off';render();return}
+  db.collection('results').onSnapshot(s=>{clearTimeout(timer);dbState='on';results=s.docs.map(d=>d.data());drawPath();if(S.view!=='quiz')render()},()=>{clearTimeout(timer);dbState='off';render()});
+  db.collection('tests').onSnapshot(s=>{tests=s.docs.map(d=>({id:d.id,...d.data()}));if(S.view==='lessons'||S.view==='teacher')render()},()=>{});
+})();
+
+}
+</script>
+</body>
+</html>
