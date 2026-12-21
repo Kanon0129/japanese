@@ -597,7 +597,7 @@ function render(){
 }
 function saveNote(){
   if(!myName())return `<p class="note">うえに なまえを いれてください。せんせいが スコアを みることが できます。${en('Type your name at the top so your teacher can see your scores.')}</p>`;
-  if(dbState==='off')return `<p class="note">いま スコアを ほぞんできません。れんしゅうは できます。${en("Scores can't be saved right now (sign in to Claude). You can still practise.")}</p>`;
+  if(dbState==='off')return '';
   return '';
 }
 function scoreTxt(id){const r=myResult(id);return r?`さいこう ${Math.round(r.best*100)}% ・ ${r.attempts.length}かい`:'まだ していません'}
