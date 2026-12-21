@@ -607,7 +607,7 @@ function homeView(){
   const pr=myResult(PLACE_ID);
   const place=`<div class="place"><h2>レベルチェック</h2>${en('Placement test: 2 questions on each grammar point. It shows what you already know and where to start.')}<p>${UNITS.length*2}もん ・ 10ぷんぐらい。わからない ときは「まだ ならっていない」を えらんで ください。</p><div class="next" style="margin:0"><button class="main" data-place="1">${pr?'もういちど する':'はじめる'}</button>${pr?`<span class="score" style="align-self:center">まえの けっか：${Math.round(pr.last*100)}%</span>`:''}</div></div>`;
   const t=tests.length?`<section><h2>せんせいからの テスト</h2><div class="cards">${customs().map(card).join('')}</div></section>`:'';
-  return `${saveNote()}${place}${t}<section><h2>ぶんぽうの レッスン</h2><p>ぶんぽうの じゅんばんで すすみます。それぞれの レッスンは「せつめい → ちょっと チェック → れんしゅう」です。${en('Lessons follow grammar order. Each one goes: explanation → quick checks → practice.')}</p><div class="cards">${ALL().map(card).join('')}</div></section>
+  return `${saveNote()}${t}<section><h2>ぶんぽうの レッスン</h2><p>ぶんぽうの じゅんばんで すすみます。それぞれの レッスンは「せつめい → ちょっと チェック → れんしゅう」です。${en('Lessons follow grammar order. Each one goes: explanation → quick checks → practice.')}</p><div class="cards">${ALL().map(card).join('')}</div></section>
   <section><h2>まなびかた</h2><p>この じゅんばんで べんきょうします。ステップ①は もう できています。${en('Five steps in order. Step 1 is done; this site covers steps 2 to 5.')}</p>
   <div class="steps">${[['ステップ①','文字と発音','ひらがな、カタカナ、すこしずつ かんじ。'],['ステップ②','文法','じょし、ことばの じゅんばん、かんたんな ぶん。ユニット1〜4'],['ステップ③','数字・時間・曜日','じかん、ようび、ひづけ。ユニット5'],['ステップ④','形容詞','ようすや きもち、くらべる。ユニット6〜7'],['ステップ⑤','動詞の活用','ます・ない・た・て。ユニット8〜15']].map(s=>`<div><b>${s[0]}</b><h3>${s[1]}</h3><p class="note">${s[2]}</p></div>`).join('')}</div></section>`;
 }
