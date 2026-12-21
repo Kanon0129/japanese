@@ -587,7 +587,7 @@ function drawPath(){
     return `<a class="stamp ${cls}" href="#lessons" data-open="${l.id}"><b>${esc(l.n)}</b><span>${esc(l.jt)}</span></a>`}).join('');
 }
 function render(){
-  for(const id of['lessons','teacher'])$('#nav-'+id).classList.toggle('on',S.view===id||(id==='lessons'&&S.view!=='teacher'));
+  for(const id of['lessons','teacher'])$('#nav-'+id)?.classList.toggle('on',S.view===id||(id==='lessons'&&S.view!=='teacher'));
   const app=$('#app');
   if(S.view==='teacher')return app.innerHTML=teacherView(),bindTeacher();
   if(S.view==='lesson')return app.innerHTML=lessonView(findQ(S.lid)||UNITS[0]);
