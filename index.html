@@ -672,7 +672,7 @@ function sayView(list){
 }
 const ansDiv=(a,b)=>`<div class="sj"><b>れい・ていねい</b>${furi(a)}</div><div class="sj"><b>れい・カジュアル</b>${furi(b)}</div>`;
 const wordsView=l=>`<div class="scroll"><table class="gt"><tbody>${l.map(w=>`<tr><td class="jw">${furi(w[0])}</td><td>${esc(w[1])}</td></tr>`).join('')}</tbody></table></div>`;
-const plusView=l=>`<div class="say">${l.map(g=>`<div class="pg"><div class="pj">${furi(g[0])}</div><div>${esc(g[1])}</div><div class="pe">${furi(g[2])}</div><div class="note">${esc(g[3])}</div></div>`).join('')}</div>`;
+const plusView=l=>`<div class="say">${l.map(g=>`<div class="pg"><div class="pj">${furi(g[0])}</div><div>${furi(g[1])}</div><div class="pe">${furi(g[2])}</div><div class="note">${esc(g[3])}</div></div>`).join('')}</div>`;
 function makeView(m){
   return `<p>こたえは ひとつじゃ ありません。じぶんの ことを いってください。${en('There is no single right answer. Say something true about yourself. Tap for an example only if you are stuck.')}</p>
   <h3 style="margin-top:18px">ぶんを つくる</h3>${en('Use the pattern to make three sentences of your own')}
